@@ -1,0 +1,2634 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Deutsch Diktat | آموزش پیشرفته آلمانی سطح A2–B1 - created by Fahim rahimi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- html2canvas & jsPDF for Guaranteed Single-Page German-Only PDF Export -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Google Fonts: Vazirmatn (Dari/Persian) & Inter (German/English) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'sans-serif'],
+            de: ['Inter', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Vazirmatn', 'Inter', sans-serif;
+    }
+    .de-text {
+      font-family: 'Inter', sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.45);
+      border-radius: 9999px;
+    }
+    .tab-pill-active {
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(29, 78, 216, 0.28);
+    }
+    .dark .tab-pill-active {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+    }
+    @keyframes micPulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.55); }
+      50% { transform: scale(1.04); box-shadow: 0 0 0 14px rgba(225, 29, 72, 0); }
+    }
+    .mic-recording {
+      animation: micPulse 1.4s infinite;
+    }
+    .nav-top-btn, .nav-bot-btn {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+    .mobile-bottom-nav {
+      padding-bottom: max(8px, env(safe-area-inset-bottom));
+    }
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #printableHomeworkSheet, #printableHomeworkSheet * {
+        visibility: visible !important;
+      }
+      #printableHomeworkSheet {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        background: #ffffff !important;
+        color: #0f172a !important;
+        padding: 12px !important;
+        display: block !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 pb-24 sm:pb-6">
+
+  <!-- German Flag Top Accent -->
+  <div class="w-full h-1.5 flex shrink-0">
+    <div class="w-1/3 bg-slate-900"></div>
+    <div class="w-1/3 bg-red-600"></div>
+    <div class="w-1/3 bg-amber-400"></div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-3 flex flex-wrap items-center justify-between gap-2">
+      <!-- Brand Identity + Credit -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-slate-900 to-slate-800 dark:from-amber-400 dark:to-amber-500 text-amber-400 dark:text-slate-950 flex items-center justify-center font-de font-extrabold text-base shadow">
+          A2+
+        </div>
+        <div class="flex flex-col sm:flex-row sm:items-baseline sm:gap-2">
+          <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-1.5">
+            <span class="de-text">Deutsch Diktat</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-blue-100 dark:bg-blue-900/50 text-blue-800 dark:text-blue-300 de-text">A2-B1</span>
+          </h1>
+          <span class="text-[11px] sm:text-xs font-semibold px-2.5 py-0.5 rounded-full bg-amber-100 dark:bg-amber-900/40 text-amber-900 dark:text-amber-300 border border-amber-300/80 dark:border-amber-700/60 de-text w-fit">
+            created by Fahim rahimi
+          </span>
+        </div>
+      </div>
+
+      <!-- AI Status Badge, Key Modal Button, Language Switcher & Theme Toggle -->
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <!-- Dynamic AI Status Indicator Button -->
+        <button
+          type="button"
+          onclick="openApiKeyModal()"
+          id="aiStatusBadgeBtn"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-pointer transition hover:opacity-90"
+        >
+          <span id="aiStatusDot" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="aiStatusLabel">هوش مصنوعی واقعی فعال</span>
+        </button>
+
+        <!-- Dedicated AI Key Button -->
+        <button
+          type="button"
+          onclick="openApiKeyModal()"
+          class="px-2.5 py-1.5 rounded-xl bg-slate-900 dark:bg-blue-600 hover:opacity-90 text-white text-[11px] sm:text-xs font-extrabold shadow-sm transition flex items-center gap-1 cursor-pointer"
+        >
+          <span>⚙️</span>
+          <span data-i18n="keyBtnText">کلید AI</span>
+        </button>
+
+        <!-- Bilingual Switcher (FA | EN) -->
+        <div class="flex items-center bg-slate-100 dark:bg-slate-800 p-0.5 rounded-xl border border-slate-200 dark:border-slate-700">
+          <button type="button" onclick="setAppLanguage('fa')" id="langBtnFa" class="px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-600 text-white shadow-sm transition cursor-pointer">
+            FA
+          </button>
+          <button type="button" onclick="setAppLanguage('en')" id="langBtnEn" class="px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition cursor-pointer">
+            EN
+          </button>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          onclick="toggleTheme()"
+          id="themeToggleBtn"
+          class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-amber-300 border border-slate-200 dark:border-slate-700 transition cursor-pointer"
+          title="تغییر تم روشن / تاریک"
+        >
+          🌙
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop / Tablet Top Navigation Bar -->
+    <nav class="hidden sm:block max-w-6xl mx-auto px-5 pb-3 pt-1 overflow-x-auto">
+      <div class="flex items-center gap-2 min-w-max">
+        <button type="button" onclick="switchTab('homework')" id="nav-top-homework" class="nav-top-btn tab-pill-active px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>📸</span>
+          <span data-i18n="tabHomework">کار خانگی (عکس کتاب)</span>
+        </button>
+        <button type="button" onclick="switchTab('correct')" id="nav-top-correct" class="nav-top-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🤖</span>
+          <span data-i18n="tabCorrect">تصحیح جملات (AI)</span>
+        </button>
+        <button type="button" onclick="switchTab('voice')" id="nav-top-voice" class="nav-top-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🎙️</span>
+          <span data-i18n="tabVoice">مترجم و مربی صوتی</span>
+        </button>
+        <button type="button" onclick="switchTab('cases')" id="nav-top-cases" class="nav-top-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>⚖️</span>
+          <span>Akkusativ & Dativ</span>
+        </button>
+        <button type="button" onclick="switchTab('dict')" id="nav-top-dict" class="nav-top-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>📚</span>
+          <span data-i18n="tabDict">دیکشنری و صرف افعال</span>
+        </button>
+        <button type="button" onclick="switchTab('diktat')" id="nav-top-diktat" class="nav-top-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>🎧</span>
+          <span data-i18n="tabDiktat">املا A2–B1</span>
+        </button>
+        <button type="button" onclick="switchTab('notebook')" id="nav-top-notebook" class="nav-top-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2">
+          <span>📒</span>
+          <span><span data-i18n="tabNotebook">دفترچه</span> (<span class="saved-badge">0</span>)</span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav id="mobileBottomNav" class="mobile-bottom-nav sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-1 pt-1.5 shadow-2xl">
+    <div class="grid grid-cols-7 gap-0.5 text-center max-w-full">
+      <button type="button" onclick="switchTab('homework')" id="nav-bot-homework" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-blue-600 dark:text-blue-400 font-extrabold bg-blue-50 dark:bg-blue-950/60 min-w-0">
+        <span class="text-sm leading-none pointer-events-none">📸</span>
+        <span data-i18n="mobHomework" class="text-[9px] mt-1 truncate w-full pointer-events-none">کار خانگی</span>
+      </button>
+      <button type="button" onclick="switchTab('correct')" id="nav-bot-correct" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium min-w-0">
+        <span class="text-sm leading-none pointer-events-none">🤖</span>
+        <span data-i18n="mobCorrect" class="text-[9px] mt-1 truncate w-full pointer-events-none">تصحیح</span>
+      </button>
+      <button type="button" onclick="switchTab('voice')" id="nav-bot-voice" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium min-w-0">
+        <span class="text-sm leading-none pointer-events-none">🎙️</span>
+        <span data-i18n="mobVoice" class="text-[9px] mt-1 truncate w-full pointer-events-none">مایک</span>
+      </button>
+      <button type="button" onclick="switchTab('cases')" id="nav-bot-cases" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium min-w-0">
+        <span class="text-sm leading-none pointer-events-none">⚖️</span>
+        <span class="text-[9px] mt-1 truncate w-full de-text pointer-events-none">Akku/Dat</span>
+      </button>
+      <button type="button" onclick="switchTab('dict')" id="nav-bot-dict" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium min-w-0">
+        <span class="text-sm leading-none pointer-events-none">📚</span>
+        <span data-i18n="mobDict" class="text-[9px] mt-1 truncate w-full pointer-events-none">دیکشنری</span>
+      </button>
+      <button type="button" onclick="switchTab('diktat')" id="nav-bot-diktat" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium min-w-0">
+        <span class="text-sm leading-none pointer-events-none">🎧</span>
+        <span data-i18n="mobDiktat" class="text-[9px] mt-1 truncate w-full pointer-events-none">املا</span>
+      </button>
+      <button type="button" onclick="switchTab('notebook')" id="nav-bot-notebook" class="nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium min-w-0">
+        <span class="text-sm leading-none pointer-events-none">📒</span>
+        <span data-i18n="mobNotebook" class="text-[9px] mt-1 truncate w-full pointer-events-none">دفترچه</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- API KEY CONFIGURATION MODAL (For Desktop & GitHub Pages Standalone Execution) -->
+  <div id="apiKeyModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-5 sm:p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+        <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <span>⚙️</span>
+          <span data-i18n="modalTitle">تنظیم کلید رایگان هوش مصنوعی (Google Gemini API)</span>
+        </h3>
+        <button type="button" onclick="closeApiKeyModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 font-bold text-sm">✕</button>
+      </div>
+
+      <div id="modalEnvStatusBox" class="p-3 rounded-2xl bg-blue-50 dark:bg-blue-950/50 border border-blue-200 dark:border-blue-800 text-xs text-blue-900 dark:text-blue-200 leading-relaxed"></div>
+
+      <!-- Step-by-step instructions -->
+      <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+        <p class="font-extrabold text-slate-900 dark:text-white" data-i18n="modalStepsTitle">راهنمای دریافت کلید رایگان (کمتر از ۱ دقیقه — بدون نیاز به کارت بانکی):</p>
+        <ol class="list-decimal list-inside space-y-1.5" id="modalStepsList">
+          <li>وارد سایت <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-blue-600 dark:text-blue-400 underline font-bold de-text">aistudio.google.com/apikey</a> شوید و با حساب گوگل خود وارد شوید.</li>
+          <li>روی دکمه آبی <strong>Create API Key</strong> کلیک کنید و کلید ساخته‌شده (که با <span class="de-text font-bold">AIza...</span> شروع می‌شود) را کپی کنید.</li>
+          <li>کلید را در کادر زیر بچسبانید و دکمه <strong>«ذخیره و فعال‌سازی»</strong> را بزنید؛ کلید در مرورگر شما ذخیره می‌ماند.</li>
+        </ol>
+      </div>
+
+      <div class="space-y-2">
+        <label for="geminiApiKeyInput" class="text-xs font-extrabold text-slate-700 dark:text-slate-200 block" data-i18n="modalInputLabel">
+          کلید Google Gemini API شما:
+        </label>
+        <input
+          type="password"
+          id="geminiApiKeyInput"
+          placeholder="AIzaSy..."
+          autocomplete="off"
+          class="w-full px-3.5 py-3 rounded-xl border-2 border-slate-300 dark:border-slate-700 focus:border-blue-600 outline-none text-sm de-text bg-white dark:bg-slate-950"
+        />
+        <div class="flex items-center justify-between text-[11px] text-slate-500">
+          <button type="button" onclick="toggleApiKeyVisibility()" id="toggleKeyVisBtn" class="underline font-semibold">👁️ نمایش کلید</button>
+          <span>ذخیره امن فقط در مرورگر خودتان (localStorage)</span>
+        </div>
+      </div>
+
+      <div id="apiKeyTestResult" class="hidden p-3 rounded-xl text-xs font-bold"></div>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button
+          type="button"
+          onclick="saveAndActivateApiKey()"
+          class="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition"
+        >
+          ✅ ذخیره و فعال‌سازی
+        </button>
+        <button
+          type="button"
+          onclick="testUserApiKey()"
+          id="testKeyBtn"
+          class="py-2.5 px-4 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow transition"
+        >
+          ⚡ تست اتصال
+        </button>
+        <button
+          type="button"
+          onclick="clearUserApiKey()"
+          class="py-2.5 px-3 rounded-xl bg-rose-100 dark:bg-rose-950/60 hover:bg-rose-200 text-rose-700 dark:text-rose-300 font-bold text-xs"
+        >
+          حذف کلید
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed top-20 left-4 z-50 hidden max-w-xs sm:max-w-sm bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-2xl shadow-2xl border border-slate-700 text-xs sm:text-sm flex items-center gap-2.5">
+    <span id="toastIcon">ℹ️</span>
+    <span id="toastMessage">پیام سیستم</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- CORE SCRIPT 1: INSTANT TABS, API KEY MANAGER, I18N, THEME & NOTEBOOK  -->
+  <!-- ===================================================================== -->
+  <script>
+    window.APP_STATE = {
+      currentTab: 'homework',
+      lang: 'fa',
+      notebook: []
+    };
+
+    var API_KEY_STORAGE = 'deutsch_diktat_api_key';
+    var LANG_STORAGE = 'deutsch_diktat_ui_lang_v3';
+    var NOTEBOOK_STORAGE = 'deutsch_diktat_notebook_v3';
+
+    window.isInsideCanvasEnv = function () {
+      try {
+        if (typeof window.__GEMINI_API_KEY__ === 'string' && window.__GEMINI_API_KEY__.length > 10) return true;
+        var host = window.location.hostname || '';
+        var href = window.location.href || '';
+        if (host.indexOf('googleusercontent.com') !== -1 || host.indexOf('gstatic.com') !== -1 || href.indexOf('srcdoc') !== -1 || window.location.protocol === 'about:') {
+          return true;
+        }
+      } catch (e) {}
+      return false;
+    };
+
+    window.getSavedUserApiKey = function () {
+      try {
+        return (localStorage.getItem(API_KEY_STORAGE) || '').trim();
+      } catch (e) {
+        return '';
+      }
+    };
+
+    window.getEffectiveApiKey = function () {
+      var userKey = window.getSavedUserApiKey();
+      if (userKey) return userKey;
+      if (typeof window.__GEMINI_API_KEY__ === 'string') return window.__GEMINI_API_KEY__;
+      return '';
+    };
+
+    window.hasWorkingAiConnection = function () {
+      return Boolean(window.getSavedUserApiKey() || window.isInsideCanvasEnv());
+    };
+
+    window.updateAiStatusBadge = function () {
+      var btn = document.getElementById('aiStatusBadgeBtn');
+      var dot = document.getElementById('aiStatusDot');
+      var label = document.getElementById('aiStatusLabel');
+      if (!btn || !dot || !label) return;
+      var isEn = window.APP_STATE.lang === 'en';
+
+      if (window.hasWorkingAiConnection()) {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 cursor-pointer transition hover:opacity-90';
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-500 animate-pulse';
+        label.textContent = isEn ? 'Real AI Active' : 'هوش مصنوعی واقعی فعال';
+      } else {
+        btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-[11px] sm:text-xs font-extrabold bg-amber-100 dark:bg-amber-950/80 text-amber-950 dark:text-amber-200 border-2 border-amber-500 cursor-pointer transition animate-pulse';
+        dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-600';
+        label.textContent = isEn ? '⚙️ AI Key Required (Click)' : '⚙️ نیاز به کلید AI (کلیک کنید)';
+      }
+    };
+
+    window.openApiKeyModal = function () {
+      var modal = document.getElementById('apiKeyModal');
+      var input = document.getElementById('geminiApiKeyInput');
+      var statusBox = document.getElementById('modalEnvStatusBox');
+      var testRes = document.getElementById('apiKeyTestResult');
+      if (!modal) return;
+      if (testRes) testRes.classList.add('hidden');
+      if (input) input.value = window.getSavedUserApiKey();
+
+      var isEn = window.APP_STATE.lang === 'en';
+      if (statusBox) {
+        if (window.getSavedUserApiKey()) {
+          statusBox.innerHTML = isEn
+            ? '✅ <strong>Status:</strong> Your personal Google Gemini API key is saved and active on this browser.'
+            : '✅ <strong>وضعیت فعلی:</strong> کلید شخصی Google Gemini API شما در این مرورگر ذخیره و فعال است.';
+        } else if (window.isInsideCanvasEnv()) {
+          statusBox.innerHTML = isEn
+            ? 'ℹ️ <strong>Status:</strong> Running inside Gemini Canvas preview (built-in AI is active). You can also add your own key here before downloading for GitHub Pages.'
+            : 'ℹ️ <strong>وضعیت فعلی:</strong> شما داخل پیش‌نمایش Gemini هستید (هوش مصنوعی داخلی فعال است). اگر می‌خواهید فایل را دانلود کرده و در کامپیوتر یا GitHub Pages استفاده کنید، کلید رایگان خود را اینجا وارد کنید.';
+        } else {
+          statusBox.innerHTML = isEn
+            ? '⚠️ <strong>Action Needed:</strong> You are running standalone (Desktop / GitHub Pages). Paste your free Gemini API key below so all AI features work for real!'
+            : '⚠️ <strong>توجه:</strong> شما برنامه را روی کامپیوتر یا GitHub Pages باز کرده‌اید. برای کار کردن هوش مصنوعی (حل عکس کار خانگی، تصحیح جملات و ترجمه)، کلید رایگان خود را در کادر زیر وارد کنید.';
+        }
+      }
+
+      modal.classList.remove('hidden');
+    };
+
+    window.closeApiKeyModal = function () {
+      var modal = document.getElementById('apiKeyModal');
+      if (modal) modal.classList.add('hidden');
+    };
+
+    window.toggleApiKeyVisibility = function () {
+      var input = document.getElementById('geminiApiKeyInput');
+      var btn = document.getElementById('toggleKeyVisBtn');
+      if (!input) return;
+      if (input.type === 'password') {
+        input.type = 'text';
+        if (btn) btn.textContent = '🙈 مخفی کردن کلید';
+      } else {
+        input.type = 'password';
+        if (btn) btn.textContent = '👁️ نمایش کلید';
+      }
+    };
+
+    window.saveAndActivateApiKey = function () {
+      var input = document.getElementById('geminiApiKeyInput');
+      var val = input ? input.value.trim() : '';
+      if (!val) {
+        window.showToast(window.APP_STATE.lang === 'en' ? 'Please paste your API key first.' : 'لطفاً ابتدا کلید API را وارد کنید.', '⚠️');
+        return;
+      }
+      try {
+        localStorage.setItem(API_KEY_STORAGE, val);
+      } catch (e) {}
+      window.updateAiStatusBadge();
+      window.closeApiKeyModal();
+      window.showToast(window.APP_STATE.lang === 'en' ? 'AI Key saved & activated!' : 'کلید هوش مصنوعی ذخیره و فعال شد!', '✅');
+    };
+
+    window.clearUserApiKey = function () {
+      try {
+        localStorage.removeItem(API_KEY_STORAGE);
+      } catch (e) {}
+      var input = document.getElementById('geminiApiKeyInput');
+      if (input) input.value = '';
+      window.updateAiStatusBadge();
+      window.showToast(window.APP_STATE.lang === 'en' ? 'API key removed.' : 'کلید API حذف شد.', '🗑️');
+    };
+
+    window.testUserApiKey = async function () {
+      var input = document.getElementById('geminiApiKeyInput');
+      var keyToTest = (input ? input.value.trim() : '') || window.getSavedUserApiKey();
+      var resBox = document.getElementById('apiKeyTestResult');
+      var btn = document.getElementById('testKeyBtn');
+      if (!keyToTest) {
+        window.showToast('ابتدا کلید را در کادر بالا وارد کنید.', '⚠️');
+        return;
+      }
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال تست...';
+      }
+      if (resBox) resBox.classList.add('hidden');
+
+      try {
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(keyToTest);
+        var resp = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ parts: [{ text: 'Say OK in one word.' }] }]
+          })
+        });
+        if (!resp.ok) {
+          var errTxt = await resp.text();
+          throw new Error('HTTP ' + resp.status + ': ' + errTxt.slice(0, 140));
+        }
+        try { localStorage.setItem(API_KEY_STORAGE, keyToTest); } catch (e) {}
+        window.updateAiStatusBadge();
+        if (resBox) {
+          resBox.classList.remove('hidden');
+          resBox.className = 'p-3 rounded-xl text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200';
+          resBox.textContent = '✅ اتصال موفق! کلید شما کاملاً سالم است و ذخیره شد.';
+        }
+      } catch (err) {
+        if (resBox) {
+          resBox.classList.remove('hidden');
+          resBox.className = 'p-3 rounded-xl text-xs font-bold bg-rose-50 dark:bg-rose-950/60 border border-rose-300 dark:border-rose-800 text-rose-800 dark:text-rose-200';
+          resBox.textContent = '❌ خطا در اتصال کلید: ' + (err.message || 'کلید نامعتبر است.');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '⚡ تست اتصال';
+        }
+      }
+    };
+
+    window.switchTab = function (tabId) {
+      var validTabs = ['homework', 'correct', 'voice', 'cases', 'dict', 'diktat', 'notebook'];
+      if (validTabs.indexOf(tabId) === -1) tabId = 'homework';
+      window.APP_STATE.currentTab = tabId;
+
+      for (var i = 0; i < validTabs.length; i++) {
+        var id = validTabs[i];
+        var sec = document.getElementById('view-' + id);
+        if (sec) {
+          if (id === tabId) sec.classList.remove('hidden');
+          else sec.classList.add('hidden');
+        }
+
+        var topBtn = document.getElementById('nav-top-' + id);
+        if (topBtn) {
+          topBtn.className = (id === tabId)
+            ? 'nav-top-btn tab-pill-active px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2'
+            : 'nav-top-btn bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-2';
+        }
+
+        var botBtn = document.getElementById('nav-bot-' + id);
+        if (botBtn) {
+          botBtn.className = (id === tabId)
+            ? 'nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-blue-600 dark:text-blue-400 font-extrabold bg-blue-50 dark:bg-blue-950/60 min-w-0'
+            : 'nav-bot-btn flex flex-col items-center justify-center py-1.5 px-0.5 rounded-xl text-slate-500 dark:text-slate-400 font-medium min-w-0';
+        }
+      }
+
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch (e) {}
+    };
+
+    window.toggleTheme = function () {
+      var html = document.documentElement;
+      var isDark = html.classList.contains('dark');
+      var btn = document.getElementById('themeToggleBtn');
+      if (isDark) {
+        html.classList.remove('dark');
+        html.classList.add('light');
+        if (btn) btn.textContent = '🌙';
+      } else {
+        html.classList.remove('light');
+        html.classList.add('dark');
+        if (btn) btn.textContent = '☀️';
+      }
+    };
+
+    window.showToast = function (msg, icon) {
+      var box = document.getElementById('toastBox');
+      var msgEl = document.getElementById('toastMessage');
+      var iconEl = document.getElementById('toastIcon');
+      if (!box || !msgEl) return;
+      if (iconEl) iconEl.textContent = icon || 'ℹ️';
+      msgEl.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(function () {
+        box.classList.add('hidden');
+      }, 3400);
+    };
+
+    window.speakGerman = function (text, rate) {
+      if (!text) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          var utter = new SpeechSynthesisUtterance(String(text));
+          utter.lang = 'de-DE';
+          utter.rate = rate || 0.95;
+          var voices = window.speechSynthesis.getVoices() || [];
+          for (var i = 0; i < voices.length; i++) {
+            if (voices[i].lang && voices[i].lang.toLowerCase().indexOf('de') === 0) {
+              utter.voice = voices[i];
+              break;
+            }
+          }
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    };
+
+    window.copyText = function (text) {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        window.showToast(window.APP_STATE.lang === 'en' ? 'Copied!' : 'کپی شد!', '📋');
+      } catch (e) {}
+    };
+
+    window.insertChar = function (inputId, ch) {
+      var el = document.getElementById(inputId);
+      if (!el) return;
+      var start = el.selectionStart || el.value.length;
+      var end = el.selectionEnd || el.value.length;
+      el.value = el.value.slice(0, start) + ch + el.value.slice(end);
+      el.focus();
+      el.setSelectionRange(start + ch.length, start + ch.length);
+    };
+
+    window.escapeHtml = function (str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    };
+
+    window.escapeJs = function (str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/\\/g, '\\\\')
+        .replace(/'/g, "\\'")
+        .replace(/"/g, '\\"')
+        .replace(/\n/g, ' ')
+        .replace(/\r/g, '');
+    };
+  </script>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-5 py-4 sm:py-6 space-y-6">
+
+    <!-- ===================================================================== -->
+    <!-- TAB 1: HOMEWORK & EXERCISE PHOTO SOLVER + 1-PAGE GERMAN PDF           -->
+    <!-- ===================================================================== -->
+    <section id="view-homework" class="space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 data-i18n="hwTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              📸 حل سریع کار خانگی و تمرین‌های کتاب با عکس
+            </h2>
+            <p data-i18n="hwSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              از صفحه کتاب کار یا تمرین عکس بگیرید (یا از گالری انتخاب کنید)؛ هوش مصنوعی بلافاصله تمام تمرین‌ها را حل می‌کند و خروجی PDF تک‌صفحه‌ای (فقط آلمانی) می‌دهد.
+            </p>
+          </div>
+          <span data-i18n="hwBadge" class="text-[11px] font-bold px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800">
+            پردازش خودکار عکس • PDF تک‌صفحه‌ای
+          </span>
+        </div>
+
+        <input type="file" id="homeworkCameraInput" accept="image/*" capture="environment" class="hidden" onchange="handleHomeworkImage(event)" />
+        <input type="file" id="homeworkGalleryInput" accept="image/*" class="hidden" onchange="handleHomeworkImage(event)" />
+
+        <div id="homeworkDropZone" class="p-5 sm:p-7 rounded-2xl border-2 border-dashed border-indigo-300 dark:border-indigo-800 bg-gradient-to-br from-indigo-50/70 via-blue-50/40 to-slate-50 dark:from-indigo-950/30 dark:via-slate-900 dark:to-slate-950 text-center space-y-4">
+          <div class="w-16 h-16 mx-auto rounded-2xl bg-indigo-600 text-white flex items-center justify-center text-3xl shadow-lg">📷</div>
+          <div class="space-y-1">
+            <h3 data-i18n="hwDropTitle" class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+              عکس صفحه تمرین یا کار خانگی را انتخاب کنید
+            </h3>
+            <p data-i18n="hwDropHint" class="text-xs text-slate-500 dark:text-slate-400">
+              به محض آپلود عکس، تحلیل هوشمند شروع می‌شود (کتاب‌های Menschen, Schritte, Netzwerk, Grammatik aktiv و...)
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-1">
+            <button type="button" onclick="document.getElementById('homeworkCameraInput').click()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs sm:text-sm shadow-md transition flex items-center justify-center gap-2">
+              <span>📸</span>
+              <span data-i18n="hwCameraBtn">گرفتن عکس با دوربین</span>
+            </button>
+            <button type="button" onclick="document.getElementById('homeworkGalleryInput').click()" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-bold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <span>🖼️</span>
+              <span data-i18n="hwGalleryBtn">انتخاب عکس از گالری</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="homeworkPreviewWrapper" class="hidden space-y-3">
+          <div class="relative rounded-2xl overflow-hidden border-2 border-indigo-200 dark:border-indigo-800 bg-slate-950/5 dark:bg-slate-950 flex items-center justify-center max-h-80">
+            <img id="homeworkPreviewImg" src="" alt="پیش‌نمایش صفحه کتاب" class="max-h-80 w-auto object-contain mx-auto" />
+            <div class="absolute top-3 left-3 flex items-center gap-2">
+              <button type="button" onclick="clearHomeworkImage()" class="px-3 py-1.5 rounded-xl bg-rose-600/95 hover:bg-rose-700 text-white text-xs font-extrabold shadow-lg backdrop-blur-sm flex items-center gap-1.5">
+                <span>🗑️</span>
+                <span data-i18n="hwClearBtn">حذف / عکس جدید</span>
+              </button>
+            </div>
+            <span id="homeworkImgMeta" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-900/85 text-white text-[11px] font-semibold backdrop-blur-sm">
+              آماده پردازش سریع
+            </span>
+          </div>
+        </div>
+
+        <div class="space-y-3 bg-slate-50 dark:bg-slate-950/70 p-4 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <div class="space-y-1.5">
+            <label for="homeworkOptionalNote" data-i18n="hwNoteLabel" class="text-xs font-bold text-slate-600 dark:text-slate-300 block">
+              توضیح یا دستور خاص (اختیاری — برای حل دوباره با شرط خاص):
+            </label>
+            <input
+              type="text"
+              id="homeworkOptionalNote"
+              data-i18n-placeholder="hwNotePlaceholder"
+              placeholder="مثلاً: فقط تمرین 3a را حل کن / با آرتیکل کامل بنویس"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 focus:border-indigo-600 outline-none text-xs sm:text-sm bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+            />
+          </div>
+
+          <button type="button" onclick="solveHomework()" id="solveHomeworkBtn" class="w-full py-3.5 px-5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+            <span data-i18n="hwSolveBtn">⚡ حل فوری تمرین‌های عکس</span>
+          </button>
+        </div>
+
+        <div id="homeworkLoadingBox" class="hidden p-6 rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/50 border border-indigo-200 dark:border-indigo-800 text-center space-y-3">
+          <div class="w-10 h-10 mx-auto border-4 border-indigo-600 border-t-transparent rounded-full animate-spin"></div>
+          <p class="text-sm sm:text-base font-extrabold text-indigo-900 dark:text-indigo-200">
+            ⏳ در حال بررسی تصویر و حل تمرین‌ها...
+          </p>
+        </div>
+
+        <div id="homeworkResultBox" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- Hidden Printable Sheet for 1-Page German-Only PDF Export -->
+    <div id="printableHomeworkSheet" class="hidden" dir="ltr"></div>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 2: AI SENTENCE CORRECTOR & GRAMMAR ANALYZER                       -->
+    <!-- ===================================================================== -->
+    <section id="view-correct" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 data-i18n="corrTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🤖 تصحیح هوشمند جملات آلمانی (سطح A2–B1)</h2>
+            <p data-i18n="corrSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              جمله خود را بنویسید؛ هوش مصنوعی خطاهای Akkusativ/Dativ، جایگاه فعل، آرتیکل و املا را اصلاح و توضیح می‌دهد.
+            </p>
+          </div>
+          <span data-i18n="corrBadge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800">
+            تحلیل گرامری فوری
+          </span>
+        </div>
+
+        <div class="space-y-3">
+          <textarea
+            id="sentenceInputBox"
+            rows="3"
+            data-i18n-placeholder="corrPlaceholder"
+            placeholder="مثال: Ich habe gestern mit mein Freund in die Stadt gegangen..."
+            class="w-full p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 focus:border-blue-600 outline-none text-sm sm:text-base de-text bg-slate-50 dark:bg-slate-950"
+          ></textarea>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span data-i18n="sampleErrorLabel" class="text-xs text-slate-500">مثال با خطا:</span>
+              <button type="button" onclick="fillSampleError('Ich helfe meinen Vater bei die Arbeit.')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 font-semibold">Dativ</button>
+              <button type="button" onclick="fillSampleError('Ich bleibe zu Hause, weil ich bin krank.')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 font-semibold">Nebensatz</button>
+              <button type="button" onclick="fillSampleError('Wir haben nach Berlin gefahren.')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 font-semibold">haben/sein</button>
+            </div>
+            <button type="button" onclick="correctSentence()" id="analyzeSentenceBtn" data-i18n="corrSubmitBtn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+              ✨ بررسی و اصلاح جمله
+            </button>
+          </div>
+        </div>
+
+        <div id="sentenceAnalysisResult" class="hidden"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 3: AI VOICE TRANSLATOR, SPEAKING COACH & ASK TUTOR (MICROPHONE)   -->
+    <!-- ===================================================================== -->
+    <section id="view-voice" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
+        <div class="space-y-3">
+          <div>
+            <h2 data-i18n="voiceMainTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+              🎙️ مترجم صوتی عامیانه دری/فارسی، مربی مکالمه و پرسش از AI
+            </h2>
+            <p data-i18n="voiceMainSubtitle" class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+              حرف‌های روزمره و عامیانه دری/فارسی را بدون تغییر به فارسی ایرانی مستقیم به آلمانی طبیعی تبدیل کنید، گرامر آلمانی خود را اصلاح کنید یا هر سوالی دارید بپرسید.
+            </p>
+          </div>
+
+          <!-- 3 Sub-Mode Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 bg-slate-100 dark:bg-slate-800 p-1.5 rounded-2xl">
+            <button type="button" onclick="switchVoiceSubMode('fa2de')" id="voice-mode-fa2de" data-i18n="voicePill1" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-700 text-blue-700 dark:text-blue-300 shadow-sm transition flex items-center justify-center gap-1.5">
+              🇦🇫/🇮🇷 گفتار دری/فارسی ➔ آلمانی طبیعی
+            </button>
+            <button type="button" onclick="switchVoiceSubMode('de2fix')" id="voice-mode-de2fix" data-i18n="voicePill2" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 transition flex items-center justify-center gap-1.5">
+              🇩🇪 صحبت آلمانی ➔ اصلاح اشتباهات
+            </button>
+            <button type="button" onclick="switchVoiceSubMode('ask')" id="voice-mode-ask" data-i18n="voicePill3" class="px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 transition flex items-center justify-center gap-1.5">
+              ❓ سوال و جواب (Ask Tutor)
+            </button>
+          </div>
+        </div>
+
+        <!-- MODE A: DARI / PERSIAN COLLOQUIAL -> NATURAL & FORMAL GERMAN -->
+        <div id="voice-panel-fa2de" class="space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-blue-50/90 via-indigo-50/60 to-slate-50 dark:from-blue-950/40 dark:via-slate-900 dark:to-slate-950 border border-blue-200 dark:border-blue-900 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200 text-xs font-bold">
+              <span data-i18n="voiceFaBadge">بخش اول: گفتار عامیانه دری و فارسی ➔ آلمانی طبیعی روزمره و رسمی</span>
+            </div>
+            <p data-i18n="voiceFaDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+              به دری یا فارسی عامیانه گپ بزنید (مثل: «می‌خواهم پیش داکتر بروم»، «موتر خراب شده»، «پیسه ندارم»، «حوصله ندارم»). واژگان دری شما عیناً حفظ شده و مستقیم به آلمانی طبیعی (du) و رسمی (Sie) ترجمه می‌شود.
+            </p>
+
+            <div class="flex flex-col items-center justify-center gap-2 py-1">
+              <button type="button" onclick="toggleMicRecording('fa')" id="micBtnFa" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white shadow-xl flex items-center justify-center text-3xl transition cursor-pointer">
+                🎙️
+              </button>
+              <span id="micStatusFa" data-i18n="micIdleFa" class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+                برای گپ زدن به دری/فارسی روی مایک بزنید
+              </span>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-start space-y-2.5">
+              <div id="iosKeyboardHintFa" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                💡 <strong>راهنمای سریع موبایل:</strong> کادر زیر فعال شد! روی آیکون <strong>میکروفون (🎙️) پایین کیبورد گوشی</strong> بزنید و گپ بزنید.
+              </div>
+              <label for="voiceFaTranscript" data-i18n="voiceFaLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400 block">
+                جمله عامیانه دری یا فارسی شما (قابل ویرایش):
+              </label>
+              <textarea
+                id="voiceFaTranscript"
+                rows="2"
+                data-i18n-placeholder="voiceFaPlaceholder"
+                placeholder="مثلاً: فردا صبح باید پیش داکتر بروم چون بسیار جان درد دارم..."
+                class="w-full p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 focus:border-blue-600 outline-none text-sm sm:text-base bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+              ></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span data-i18n="colloquialSamplesLabel" class="text-[11px] text-slate-500">نمونه دری/فارسی:</span>
+                  <button type="button" onclick="fillVoiceFaSample('فردا صبح باید پیش داکتر بروم، وقت گرفتیم.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400">
+                    «پیش داکتر بروم»
+                  </button>
+                  <button type="button" onclick="fillVoiceFaSample('موتر من خراب شده، امروز رخصتی می‌گیرم.')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400">
+                    «موتر خراب شده»
+                  </button>
+                  <button type="button" onclick="fillVoiceFaSample('میشه لطفاً این متن رو برام یه نگاهی بندازی؟')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-400">
+                    «یه نگاهی بندازی»
+                  </button>
+                </div>
+
+                <button type="button" onclick="translatePersianToGerman()" id="translateVoiceFaBtn" data-i18n="voiceFaSubmitBtn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                  ⚡ ترجمه به آلمانی طبیعی
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="voiceFaResultBox" class="hidden"></div>
+        </div>
+
+        <!-- MODE B: SPEAK GERMAN -> DETECT ERRORS & CORRECT -->
+        <div id="voice-panel-de2fix" class="hidden space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-emerald-50/90 via-teal-50/50 to-slate-50 dark:from-emerald-950/35 dark:via-slate-900 dark:to-slate-950 border border-emerald-200 dark:border-emerald-900 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 text-xs font-bold">
+              <span data-i18n="voiceDeBadge">بخش دوم: مربی مکالمه آلمانی (تشخیص گفتار و اصلاح خطا)</span>
+            </div>
+            <p data-i18n="voiceDeDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-xl mx-auto">
+              دکمه میکروفون را بزنید و جمله‌ای را به آلمانی بگویید. هوش مصنوعی اشتباهات Akkusativ/Dativ و جایگاه فعل را اصلاح می‌کند.
+            </p>
+
+            <div class="flex flex-col items-center justify-center gap-2 py-1">
+              <button type="button" onclick="toggleMicRecording('de')" id="micBtnDe" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xl flex items-center justify-center text-3xl transition cursor-pointer">
+                🎤
+              </button>
+              <span id="micStatusDe" data-i18n="micIdleDe" class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+                برای صحبت کردن به آلمانی روی مایک بزنید
+              </span>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-start space-y-2.5">
+              <div id="iosKeyboardHintDe" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                💡 <strong>راهنمای سریع موبایل:</strong> کادر زیر فعال شد! کیبورد آلمانی و میکروفون کیبورد (🎙️) را بزنید.
+              </div>
+              <label for="voiceDeTranscript" data-i18n="voiceDeLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400 block">
+                جمله آلمانی شنیده‌شده از صدای شما:
+              </label>
+              <textarea
+                id="voiceDeTranscript"
+                rows="2"
+                data-i18n-placeholder="voiceDePlaceholder"
+                placeholder="جمله آلمانی که به مایک می‌گویید اینجا نوشته می‌شود..."
+                class="w-full p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 focus:border-emerald-600 outline-none text-sm sm:text-base de-text bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+              ></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span data-i18n="quickTestLabel" class="text-[11px] text-slate-500">تست سریع:</span>
+                  <button type="button" onclick="fillVoiceDeSample('Ich habe mit mein Bruder in die Park gegangen.')" class="de-text text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400">
+                    Beispiel 1
+                  </button>
+                  <button type="button" onclick="fillVoiceDeSample('Ich bin müde, weil ich habe gestern viel gearbeitet.')" class="de-text text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-400">
+                    Beispiel 2
+                  </button>
+                </div>
+
+                <button type="button" onclick="analyzeGermanSpeech()" id="evaluateVoiceDeBtn" data-i18n="voiceDeSubmitBtn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                  🔍 بررسی اشتباهات گفتار و اصلاح جمله
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="voiceDeResultBox" class="hidden"></div>
+        </div>
+
+        <!-- MODE C: ASK AI TUTOR (Q&A IN DARI, PERSIAN, ENGLISH OR GERMAN) -->
+        <div id="voice-panel-ask" class="hidden space-y-4">
+          <div class="p-5 sm:p-6 rounded-2xl bg-gradient-to-br from-purple-50/90 via-indigo-50/50 to-slate-50 dark:from-purple-950/35 dark:via-slate-900 dark:to-slate-950 border border-purple-200 dark:border-purple-900 text-center space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-900/60 text-purple-800 dark:text-purple-200 text-xs font-bold">
+              <span data-i18n="voiceAskBadge">بخش سوم: پرسش و پاسخ صوتی و متنی از استاد AI (Ask Tutor)</span>
+            </div>
+            <p data-i18n="voiceAskDesc" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 max-w-2xl mx-auto">
+              هر سوالی درباره گرامر، تفاوت کلمات یا اصطلاحات روزمره دارید به دری، فارسی، انگلیسی یا آلمانی بپرسید؛ استاد هوش مصنوعی با مثال‌های صوتی جواب می‌دهد.
+            </p>
+
+            <div class="flex flex-col items-center justify-center gap-2 py-1">
+              <button type="button" onclick="toggleMicRecording('ask')" id="micBtnAsk" class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white shadow-xl flex items-center justify-center text-3xl transition cursor-pointer">
+                ❓
+              </button>
+              <span id="micStatusAsk" data-i18n="micIdleAsk" class="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+                روی دکمه بزنید و سوال خود را بپرسید
+              </span>
+            </div>
+
+            <div class="max-w-2xl mx-auto text-start space-y-2.5">
+              <div id="iosKeyboardHintAsk" class="hidden p-3 rounded-xl bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-xs text-amber-900 dark:text-amber-200 leading-relaxed">
+                💡 <strong>راهنمای سریع موبایل:</strong> کادر زیر فعال شد! با <strong>میکروفون کیبورد (🎙️)</strong> سوال خود را بپرسید.
+              </div>
+              <label for="voiceAskTranscript" data-i18n="voiceAskLabel" class="text-xs font-bold text-slate-500 dark:text-slate-400 block">
+                سوال شما از مربی زبان آلمانی:
+              </label>
+              <textarea
+                id="voiceAskTranscript"
+                rows="2"
+                data-i18n-placeholder="voiceAskPlaceholder"
+                placeholder="مثلاً: فرق بین doch و aber چیه؟ یا به آلمانی چطور بگم سرم درد میکنه؟"
+                class="w-full p-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 focus:border-purple-600 outline-none text-sm sm:text-base bg-white dark:bg-slate-900 text-slate-900 dark:text-white"
+              ></textarea>
+
+              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span data-i18n="sampleQuestionLabel" class="text-[11px] text-slate-500">نمونه سوال:</span>
+                  <button type="button" onclick="fillVoiceAskSample('فرق بین doch و aber در مکالمه چیه؟ با مثال بگو')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-400">
+                    فرق doch و aber
+                  </button>
+                  <button type="button" onclick="fillVoiceAskSample('به آلمانی محاوره‌ای چطور بگویم سرم بسیار درد می‌کند؟')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-purple-400">
+                    سرم درد می‌کند
+                  </button>
+                </div>
+
+                <button type="button" onclick="askAiTutor()" id="askTutorSubmitBtn" data-i18n="voiceAskSubmitBtn" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-extrabold text-xs sm:text-sm shadow transition">
+                  💡 دریافت پاسخ استاد AI
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="voiceAskResultBox" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 4: AKKUSATIV & DATIV LABORATORY                                   -->
+    <!-- ===================================================================== -->
+    <section id="view-cases" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">⚖️ آزمایشگاه تخصصی Akkusativ و Dativ</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              تمرین تعاملی حالت‌های دستوری، جدول تغییرات آرتیکل‌ها و افعال Dativ ساز سطح A2–B1.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <button type="button" onclick="switchCaseSubTab('drill')" id="case-tab-drill" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 shadow-sm">🎯 آزمون تعاملی</button>
+            <button type="button" onclick="switchCaseSubTab('tables')" id="case-tab-tables" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">📊 جدول آرتیکل و ضمایر</button>
+            <button type="button" onclick="switchCaseSubTab('verbs')" id="case-tab-verbs" class="px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300">📘 افعال و حروف اضافه</button>
+          </div>
+        </div>
+
+        <div id="case-view-drill" class="space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800">
+            <span class="text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
+              امتیاز گرامر: <span id="caseScoreDisplay">0 / 0</span>
+            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="generateAccDatQuiz()" id="genCaseAiBtn" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold">
+                ✨ سوال جدید با AI
+              </button>
+              <button type="button" onclick="loadCaseDrillQuestion(false)" class="px-3 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">
+                ⏭️ سوال بعدی
+              </button>
+            </div>
+          </div>
+
+          <div class="p-5 rounded-2xl bg-gradient-to-br from-blue-50 to-indigo-50/70 dark:from-slate-950 dark:to-blue-950/30 border border-blue-200 dark:border-blue-900 space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <span id="caseTagBadge" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200 de-text">Dativ</span>
+              <button type="button" onclick="speakCurrentCaseSentence()" class="text-xs px-3 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 font-bold">🔊 شنیدن جمله</button>
+            </div>
+            <p id="caseQuestionPrompt" class="de-text text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+              Ich helfe ___ Freund bei den Hausaufgaben.
+            </p>
+            <p id="caseQuestionFaHint" class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+              معنی: من به دوستم در انجام کار خانگی کمک می‌کنم.
+            </p>
+            <div id="caseOptionsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1"></div>
+            <div id="caseFeedbackBox" class="hidden p-3.5 rounded-xl text-xs sm:text-sm font-medium"></div>
+          </div>
+        </div>
+
+        <div id="case-view-tables" class="hidden space-y-4">
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse">
+              <thead>
+                <tr class="bg-slate-900 text-white">
+                  <th class="p-3 text-right">حالت دستوری (Kasus)</th>
+                  <th class="p-3 de-text">Maskulin (der)</th>
+                  <th class="p-3 de-text">Feminin (die)</th>
+                  <th class="p-3 de-text">Neutrum (das)</th>
+                  <th class="p-3 de-text">Plural (die)</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900">
+                <tr>
+                  <td class="p-3 text-right font-bold">Nominativ (فاعل)</td>
+                  <td class="p-3 de-text font-semibold">der / ein / mein</td>
+                  <td class="p-3 de-text font-semibold">die / eine / meine</td>
+                  <td class="p-3 de-text font-semibold">das / ein / mein</td>
+                  <td class="p-3 de-text font-semibold">die / keine / meine</td>
+                </tr>
+                <tr class="bg-blue-50/50 dark:bg-blue-950/20">
+                  <td class="p-3 text-right font-bold text-blue-700 dark:text-blue-400">Akkusativ (مفعول مستقیم)</td>
+                  <td class="p-3 de-text font-extrabold text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-900/40">den / einen / meinen</td>
+                  <td class="p-3 de-text font-semibold">die / eine / meine</td>
+                  <td class="p-3 de-text font-semibold">das / ein / mein</td>
+                  <td class="p-3 de-text font-semibold">die / keine / meine</td>
+                </tr>
+                <tr class="bg-rose-50/50 dark:bg-rose-950/20">
+                  <td class="p-3 text-right font-bold text-rose-700 dark:text-rose-400">Dativ (مفعول غیرمستقیم)</td>
+                  <td class="p-3 de-text font-extrabold text-rose-700 dark:text-rose-300">dem / einem / meinem</td>
+                  <td class="p-3 de-text font-extrabold text-rose-700 dark:text-rose-300">der / einer / meiner</td>
+                  <td class="p-3 de-text font-extrabold text-rose-700 dark:text-rose-300">dem / einem / meinem</td>
+                  <td class="p-3 de-text font-extrabold text-rose-700 dark:text-rose-300">den (+n) / meinen (+n)</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-700">
+            <table class="w-full text-xs sm:text-sm text-center border-collapse">
+              <thead>
+                <tr class="bg-slate-800 text-white">
+                  <th class="p-2.5">Nominativ</th>
+                  <th class="p-2.5 de-text">ich</th>
+                  <th class="p-2.5 de-text">du</th>
+                  <th class="p-2.5 de-text">er</th>
+                  <th class="p-2.5 de-text">sie</th>
+                  <th class="p-2.5 de-text">es</th>
+                  <th class="p-2.5 de-text">wir</th>
+                  <th class="p-2.5 de-text">ihr</th>
+                  <th class="p-2.5 de-text">sie / Sie</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-200 dark:divide-slate-800 bg-white dark:bg-slate-900 de-text font-bold">
+                <tr>
+                  <td class="p-2.5 font-sans text-blue-600 dark:text-blue-400">Akkusativ</td>
+                  <td class="p-2.5">mich</td>
+                  <td class="p-2.5">dich</td>
+                  <td class="p-2.5">ihn</td>
+                  <td class="p-2.5">sie</td>
+                  <td class="p-2.5">es</td>
+                  <td class="p-2.5">uns</td>
+                  <td class="p-2.5">euch</td>
+                  <td class="p-2.5">sie / Sie</td>
+                </tr>
+                <tr class="bg-rose-50/40 dark:bg-rose-950/20">
+                  <td class="p-2.5 font-sans text-rose-600 dark:text-rose-400">Dativ</td>
+                  <td class="p-2.5">mir</td>
+                  <td class="p-2.5">dir</td>
+                  <td class="p-2.5">ihm</td>
+                  <td class="p-2.5">ihr</td>
+                  <td class="p-2.5">ihm</td>
+                  <td class="p-2.5">uns</td>
+                  <td class="p-2.5">euch</td>
+                  <td class="p-2.5">ihnen / Ihnen</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div id="case-view-verbs" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded-2xl bg-rose-50/60 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900 space-y-2.5">
+            <h3 class="font-extrabold text-rose-800 dark:text-rose-300 text-base">🔴 افعال مهم Dativ ساز (سطح A2)</h3>
+            <ul class="space-y-2 text-xs sm:text-sm">
+              <li class="p-2 rounded-lg bg-white dark:bg-slate-900 flex justify-between"><span>کمک کردن: <span class="de-text font-bold">Ich helfe dir.</span></span><span class="de-text font-extrabold text-rose-600">helfen</span></li>
+              <li class="p-2 rounded-lg bg-white dark:bg-slate-900 flex justify-between"><span>تشکر کردن: <span class="de-text font-bold">Ich danke Ihnen.</span></span><span class="de-text font-extrabold text-rose-600">danken</span></li>
+              <li class="p-2 rounded-lg bg-white dark:bg-slate-900 flex justify-between"><span>خوش آمدن: <span class="de-text font-bold">Das Buch gefällt mir.</span></span><span class="de-text font-extrabold text-rose-600">gefallen</span></li>
+              <li class="p-2 rounded-lg bg-white dark:bg-slate-900 flex justify-between"><span>متعلق بودن: <span class="de-text font-bold">Das Auto gehört ihm.</span></span><span class="de-text font-extrabold text-rose-600">gehören</span></li>
+              <li class="p-2 rounded-lg bg-white dark:bg-slate-900 flex justify-between"><span>مناسب بودن: <span class="de-text font-bold">Die Jacke passt mir.</span></span><span class="de-text font-extrabold text-rose-600">passen</span></li>
+              <li class="p-2 rounded-lg bg-white dark:bg-slate-900 flex justify-between"><span>مزه دادن: <span class="de-text font-bold">Das Essen schmeckt uns.</span></span><span class="de-text font-extrabold text-rose-600">schmecken</span></li>
+            </ul>
+          </div>
+
+          <div class="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 space-y-2.5">
+            <h3 class="font-extrabold text-blue-800 dark:text-blue-300 text-base">🔵 حروف اضافه دوحالته (Wechselpräpositionen)</h3>
+            <p class="text-xs text-slate-600 dark:text-slate-400">
+              <span class="de-text font-bold">in, an, auf, unter, über, vor, hinter, neben, zwischen</span>:<br/>
+              • حرکت به سمت جایی (<span class="de-text font-bold text-blue-600">Wohin?</span>) ← <strong>Akkusativ</strong><br/>
+              • سکون و مکان (<span class="de-text font-bold text-rose-600">Wo?</span>) ← <strong>Dativ</strong>
+            </p>
+            <div class="space-y-2 text-xs sm:text-sm">
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900">
+                <p class="de-text font-bold text-blue-700 dark:text-blue-300">Ich lege das Handy auf den Tisch. (Wohin? → Akkusativ)</p>
+                <p class="text-slate-600 dark:text-slate-400 mt-0.5">من موبایل را روی میز می‌گذارم. (حرکت)</p>
+              </div>
+              <div class="p-2.5 rounded-lg bg-white dark:bg-slate-900">
+                <p class="de-text font-bold text-rose-700 dark:text-rose-300">Das Handy liegt auf dem Tisch. (Wo? → Dativ)</p>
+                <p class="text-slate-600 dark:text-slate-400 mt-0.5">موبایل روی میز قرار دارد. (سکون)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 5: DICTIONARY & 4-TENSE VERB CONJUGATOR                           -->
+    <!-- ===================================================================== -->
+    <section id="view-dict" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">📚 دیکشنری پیشرفته A2/B1 و صرف کامل افعال</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              جستجوی آرتیکل (<span class="de-text font-bold">der/die/das</span>)، جمع، معنی دری/فارسی و صرف کامل در زمان‌های <span class="de-text font-bold">Präsens, Perfekt, Präteritum, Imperativ</span>.
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
+            <button type="button" onclick="switchDictMode('noun')" id="dict-mode-noun" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-700 shadow-sm">
+              📖 کلمه و آرتیکل
+            </button>
+            <button type="button" onclick="switchDictMode('verb')" id="dict-mode-verb" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300">
+              ⚡ صرف فعل (۴ زمان)
+            </button>
+          </div>
+        </div>
+
+        <div id="dict-panel-noun" class="space-y-4">
+          <form onsubmit="lookupWordOrVerb(event, 'noun')" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="dictQueryInput" placeholder="کلمه آلمانی، دری یا فارسی بنویسید (مثلاً: Erfahrung, Fahrrad, Flughafen, تصمیم)..." class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 focus:border-blue-600 outline-none text-base bg-slate-50 dark:bg-slate-950" />
+            <button type="submit" id="dictSearchSubmitBtn" class="px-6 py-3.5 rounded-xl bg-slate-900 dark:bg-blue-600 hover:opacity-90 text-white font-bold text-sm sm:text-base transition shrink-0">
+              🔍 جستجو با هوش مصنوعی
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-500">واژگان مهم A2:</span>
+            <button type="button" onclick="quickLookup('Fahrrad')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 text-emerald-800 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-semibold">das Fahrrad</button>
+            <button type="button" onclick="quickLookup('Erfahrung')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-semibold">die Erfahrung</button>
+            <button type="button" onclick="quickLookup('Flughafen')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-800 dark:text-blue-300 border border-blue-200 dark:border-blue-800 font-semibold">der Flughafen</button>
+            <button type="button" onclick="quickLookup('Entscheidung')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-rose-50 dark:bg-rose-950/60 text-rose-800 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-semibold">die Entscheidung</button>
+          </div>
+
+          <div id="dictResultCard" class="hidden"></div>
+        </div>
+
+        <div id="dict-panel-verb" class="hidden space-y-4">
+          <form onsubmit="lookupWordOrVerb(event, 'verb')" class="flex flex-col sm:flex-row gap-2.5">
+            <input type="text" id="verbQueryInput" placeholder="مصدر فعل را بنویسید (مثلاً: empfehlen, teilnehmen, vergessen, einladen)..." class="flex-1 px-4 py-3.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 focus:border-blue-600 outline-none text-base de-text bg-slate-50 dark:bg-slate-950" />
+            <button type="submit" id="verbSearchSubmitBtn" class="px-6 py-3.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm sm:text-base transition shrink-0">
+              ⚡ صرف در ۴ زمان
+            </button>
+          </form>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs text-slate-500">افعال پرکاربرد:</span>
+            <button type="button" onclick="quickVerb('empfehlen')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 font-semibold">empfehlen</button>
+            <button type="button" onclick="quickVerb('teilnehmen')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 font-semibold">teilnehmen</button>
+            <button type="button" onclick="quickVerb('vergessen')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 font-semibold">vergessen</button>
+            <button type="button" onclick="quickVerb('einladen')" class="de-text text-xs px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 font-semibold">einladen</button>
+          </div>
+
+          <div id="verbResultContainer" class="hidden"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 6: DIKTAT & LISTENING PRACTICE                                    -->
+    <!-- ===================================================================== -->
+    <section id="view-diktat" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🎧 تمرین املا و شنیدار سطح A2–B1 (Diktat)</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              به جملات سطح A2/B1 گوش دهید و دقیق بنویسید.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800 text-xs sm:text-sm font-extrabold text-emerald-700 dark:text-emerald-300">
+              امتیاز املا: <span id="diktatScoreText">0 / 0</span>
+            </span>
+            <button type="button" onclick="nextDictation(true)" id="genDiktatAiBtn" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-bold transition shadow-sm">
+              ✨ جمله جدید با AI
+            </button>
+          </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 text-white text-center space-y-4 shadow-md">
+          <p id="diktatMeaningHint" class="text-xs sm:text-sm text-amber-300 font-semibold">
+            راهنمای معنی: دیروز به دوستم در اسباب‌کشی کمک کردم.
+          </p>
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <button type="button" onclick="playCurrentDiktat(0.95)" class="px-5 py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm sm:text-base transition shadow">
+              🔊 پخش سرعت عادی
+            </button>
+            <button type="button" onclick="playCurrentDiktat(0.65)" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition">
+              🐢 پخش آهسته
+            </button>
+          </div>
+        </div>
+
+        <div class="space-y-3">
+          <input
+            type="text"
+            id="diktatAnswerInput"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="جمله آلمانی شنیده‌شده را اینجا بنویسید..."
+            onkeydown="if(event.key==='Enter') checkDiktatSubmission()"
+            class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 dark:border-slate-700 focus:border-blue-600 outline-none text-base sm:text-lg de-text bg-slate-50 dark:bg-slate-950"
+          />
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs text-slate-500 ml-1">حروف ویژه:</span>
+            <button type="button" onclick="insertChar('diktatAnswerInput', 'ä')" class="de-text px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">ä</button>
+            <button type="button" onclick="insertChar('diktatAnswerInput', 'ö')" class="de-text px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">ö</button>
+            <button type="button" onclick="insertChar('diktatAnswerInput', 'ü')" class="de-text px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">ü</button>
+            <button type="button" onclick="insertChar('diktatAnswerInput', 'ß')" class="de-text px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">ß</button>
+            <button type="button" onclick="insertChar('diktatAnswerInput', 'Ä')" class="de-text px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">Ä</button>
+            <button type="button" onclick="insertChar('diktatAnswerInput', 'Ö')" class="de-text px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">Ö</button>
+            <button type="button" onclick="insertChar('diktatAnswerInput', 'Ü')" class="de-text px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-bold text-sm">Ü</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button type="button" onclick="checkDiktatSubmission()" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm sm:text-base transition shadow-sm">
+              ✅ بررسی دقیق املا
+            </button>
+            <button type="button" onclick="nextDictation(false)" class="px-5 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 font-bold text-sm sm:text-base transition">
+              ⏭️ جمله بعدی
+            </button>
+          </div>
+        </div>
+
+        <div id="diktatResultFeedback" class="hidden p-4 rounded-2xl border"></div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAB 7: SAVED VOCABULARY & MISTAKE NOTEBOOK                            -->
+    <!-- ===================================================================== -->
+    <section id="view-notebook" class="hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-6 shadow-sm border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">📒 دفترچه لغات و جملات تصحیح‌شده من</h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-0.5">
+              تمام جملاتی که هوش مصنوعی برای شما تصحیح کرده و لغاتی که ذخیره کرده‌اید در اینجا نگهداری می‌شوند.
+            </p>
+          </div>
+          <button type="button" onclick="clearNotebook()" class="text-xs px-3 py-1.5 rounded-xl bg-rose-50 dark:bg-rose-950/60 hover:bg-rose-100 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800 font-bold">
+            پاک کردن دفترچه
+          </button>
+        </div>
+
+        <div id="notebookItemsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 px-4 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500 dark:text-slate-400">
+      <p data-i18n="footerDesc">اپلیکیشن پیشرفته آموزش زبان آلمانی سطح A2–B1 با هوش مصنوعی و تمرین تخصصی Akkusativ/Dativ</p>
+      <p class="font-bold text-slate-800 dark:text-slate-200 de-text">Deutsch Diktat — created by Fahim rahimi</p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT BLOCK 2: I18N, NOTEBOOK, REAL GEMINI API CLIENT & ALL MODULES  -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      var escapeHtml = window.escapeHtml;
+      var escapeJs = window.escapeJs;
+      var speakGerman = window.speakGerman;
+      var showToast = window.showToast;
+
+      // 1. BILINGUAL I18N (DARI/PERSIAN <-> ENGLISH)
+      var I18N = {
+        fa: {
+          keyBtnText: 'کلید AI',
+          tabHomework: 'کار خانگی (عکس کتاب)',
+          tabCorrect: 'تصحیح جملات (AI)',
+          tabVoice: 'مترجم و مربی صوتی',
+          tabDict: 'دیکشنری و صرف افعال',
+          tabDiktat: 'املا A2–B1',
+          tabNotebook: 'دفترچه',
+          mobHomework: 'کار خانگی',
+          mobCorrect: 'تصحیح',
+          mobVoice: 'مایک',
+          mobDict: 'دیکشنری',
+          mobDiktat: 'املا',
+          mobNotebook: 'دفترچه',
+          hwTitle: '📸 حل سریع کار خانگی و تمرین‌های کتاب با عکس',
+          hwSubtitle: 'از صفحه کتاب کار یا تمرین عکس بگیرید (یا از گالری انتخاب کنید)؛ هوش مصنوعی بلافاصله تمام تمرین‌ها را حل می‌کند و خروجی PDF تک‌صفحه‌ای (فقط آلمانی) می‌دهد.',
+          hwBadge: 'پردازش خودکار عکس • PDF تک‌صفحه‌ای',
+          hwDropTitle: 'عکس صفحه تمرین یا کار خانگی را انتخاب کنید',
+          hwDropHint: 'به محض آپلود عکس، تحلیل هوشمند شروع می‌شود (کتاب‌های Menschen, Schritte, Netzwerk, Grammatik aktiv و...)',
+          hwCameraBtn: 'گرفتن عکس با دوربین',
+          hwGalleryBtn: 'انتخاب عکس از گالری',
+          hwClearBtn: 'حذف / عکس جدید',
+          hwNoteLabel: 'توضیح یا دستور خاص (اختیاری):',
+          hwNotePlaceholder: 'مثلاً: فقط تمرین 3a را حل کن / با آرتیکل کامل بنویس',
+          hwSolveBtn: '⚡ حل فوری تمرین‌های عکس',
+          corrTitle: '🤖 تصحیح هوشمند جملات آلمانی (سطح A2–B1)',
+          corrSubtitle: 'جمله خود را بنویسید؛ هوش مصنوعی خطاهای Akkusativ/Dativ، جایگاه فعل، آرتیکل و املا را اصلاح و توضیح می‌دهد.',
+          corrBadge: 'تحلیل گرامری فوری',
+          corrPlaceholder: 'مثال: Ich habe gestern mit mein Freund in die Stadt gegangen...',
+          sampleErrorLabel: 'مثال با خطا:',
+          corrSubmitBtn: '✨ بررسی و اصلاح جمله',
+          voiceMainTitle: '🎙️ مترجم صوتی عامیانه دری/فارسی، مربی مکالمه و پرسش از AI',
+          voiceMainSubtitle: 'حرف‌های روزمره و عامیانه دری/فارسی را بدون تغییر به فارسی ایرانی مستقیم به آلمانی طبیعی تبدیل کنید، گرامر آلمانی خود را اصلاح کنید یا هر سوالی دارید بپرسید.',
+          voicePill1: '🇦🇫/🇮🇷 گفتار دری/فارسی ➔ آلمانی طبیعی',
+          voicePill2: '🇩🇪 صحبت آلمانی ➔ اصلاح اشتباهات',
+          voicePill3: '❓ سوال و جواب (Ask Tutor)',
+          voiceFaBadge: 'بخش اول: گفتار عامیانه دری و فارسی ➔ آلمانی طبیعی روزمره و رسمی',
+          voiceFaDesc: 'به دری یا فارسی عامیانه گپ بزنید (مثل: «می‌خواهم پیش داکتر بروم»، «موتر خراب شده»، «پیسه ندارم»). واژگان دری شما عیناً حفظ شده و مستقیم به آلمانی طبیعی (du) و رسمی (Sie) ترجمه می‌شود.',
+          micIdleFa: 'برای گپ زدن به دری/فارسی روی مایک بزنید',
+          voiceFaLabel: 'جمله عامیانه دری یا فارسی شما (قابل ویرایش):',
+          voiceFaPlaceholder: 'مثلاً: فردا صبح باید پیش داکتر بروم چون بسیار جان درد دارم...',
+          colloquialSamplesLabel: 'نمونه دری/فارسی:',
+          voiceFaSubmitBtn: '⚡ ترجمه به آلمانی طبیعی',
+          voiceDeBadge: 'بخش دوم: مربی مکالمه آلمانی (تشخیص گفتار و اصلاح خطا)',
+          voiceDeDesc: 'دکمه میکروفون را بزنید و جمله‌ای را به آلمانی بگویید. هوش مصنوعی اشتباهات Akkusativ/Dativ و جایگاه فعل را اصلاح می‌کند.',
+          micIdleDe: 'برای صحبت کردن به آلمانی روی مایک بزنید',
+          voiceDeLabel: 'جمله آلمانی شنیده‌شده از صدای شما:',
+          voiceDePlaceholder: 'جمله آلمانی که به مایک می‌گویید اینجا نوشته می‌شود...',
+          quickTestLabel: 'تست سریع:',
+          voiceDeSubmitBtn: '🔍 بررسی اشتباهات گفتار و اصلاح جمله',
+          voiceAskBadge: 'بخش سوم: پرسش و پاسخ صوتی و متنی از استاد AI (Ask Tutor)',
+          voiceAskDesc: 'هر سوالی درباره گرامر، تفاوت کلمات یا اصطلاحات روزمره دارید به دری، فارسی، انگلیسی یا آلمانی بپرسید؛ استاد هوش مصنوعی با مثال‌های صوتی جواب می‌دهد.',
+          micIdleAsk: 'روی دکمه بزنید و سوال خود را بپرسید',
+          voiceAskLabel: 'سوال شما از مربی زبان آلمانی:',
+          voiceAskPlaceholder: 'مثلاً: فرق بین doch و aber چیه؟ یا به آلمانی چطور بگم سرم درد میکنه؟',
+          sampleQuestionLabel: 'نمونه سوال:',
+          voiceAskSubmitBtn: '💡 دریافت پاسخ استاد AI',
+          footerDesc: 'اپلیکیشن پیشرفته آموزش زبان آلمانی سطح A2–B1 با هوش مصنوعی و تمرین تخصصی Akkusativ/Dativ'
+        },
+        en: {
+          keyBtnText: 'AI Key',
+          tabHomework: 'Homework (Book Photo)',
+          tabCorrect: 'Sentence Corrector (AI)',
+          tabVoice: 'Voice Translator & Tutor',
+          tabDict: 'Dictionary & Verbs',
+          tabDiktat: 'Diktat A2–B1',
+          tabNotebook: 'Notebook',
+          mobHomework: 'Homework',
+          mobCorrect: 'Correct',
+          mobVoice: 'Mic & AI',
+          mobDict: 'Dict',
+          mobDiktat: 'Diktat',
+          mobNotebook: 'Notes',
+          hwTitle: '📸 Instant Homework & Workbook Photo Solver',
+          hwSubtitle: 'Take a photo of your workbook page or upload from gallery; AI solves every exercise instantly and exports a clean 1-page German-only PDF.',
+          hwBadge: 'Auto Photo Solver • 1-Page German PDF',
+          hwDropTitle: 'Upload or Capture Your German Exercise Page',
+          hwDropHint: 'Solving starts automatically upon photo upload (Menschen, Schritte, Netzwerk, Grammatik aktiv, etc.)',
+          hwCameraBtn: 'Take Photo with Camera',
+          hwGalleryBtn: 'Choose from Gallery',
+          hwClearBtn: 'Remove / New Photo',
+          hwNoteLabel: 'Optional Instruction:',
+          hwNotePlaceholder: 'e.g., Solve only exercise 3a / Include full articles',
+          hwSolveBtn: '⚡ Solve Photo Exercises Now',
+          corrTitle: '🤖 AI German Sentence Corrector (Level A2–B1)',
+          corrSubtitle: 'Write any German sentence; AI highlights Akkusativ/Dativ case mistakes, verb position, articles, and spelling with clear explanations.',
+          corrBadge: 'Instant Grammar Check',
+          corrPlaceholder: 'Example: Ich habe gestern mit mein Freund in die Stadt gegangen...',
+          sampleErrorLabel: 'Sample error:',
+          corrSubmitBtn: '✨ Check & Fix Sentence',
+          voiceMainTitle: '🎙️ Colloquial Dari/Persian Voice Translator, Speaking Coach & Ask Tutor',
+          voiceMainSubtitle: 'Translate everyday spoken Dari/Persian into natural German while preserving Dari vocabulary, fix your spoken German grammar, or ask any question.',
+          voicePill1: '🇦🇫/🇮🇷 Dari/Persian Speech ➔ German',
+          voicePill2: '🇩🇪 Speak German ➔ Fix Mistakes',
+          voicePill3: '❓ Q&A (Ask Tutor)',
+          voiceFaBadge: 'Mode 1: Everyday Colloquial Dari/Persian ➔ Natural & Formal German',
+          voiceFaDesc: 'Speak naturally in Dari or Persian. Dari terms are preserved accurately and translated into everyday German (du) and formal German (Sie).',
+          micIdleFa: 'Tap the mic to speak in Dari/Persian',
+          voiceFaLabel: 'Your colloquial Dari/Persian sentence (editable):',
+          voiceFaPlaceholder: 'e.g., فردا صبح باید پیش داکتر بروم...',
+          colloquialSamplesLabel: 'Sample:',
+          voiceFaSubmitBtn: '⚡ Translate to Natural German',
+          voiceDeBadge: 'Mode 2: German Speaking Coach (Speech Check & Grammar Fix)',
+          voiceDeDesc: 'Tap the mic and say a sentence in German. AI catches Akkusativ/Dativ, word order, and Perfekt errors and speaks the corrected version.',
+          micIdleDe: 'Tap the mic to speak in German',
+          voiceDeLabel: 'Recognized German speech:',
+          voiceDePlaceholder: 'Your spoken German sentence appears here...',
+          quickTestLabel: 'Quick test:',
+          voiceDeSubmitBtn: '🔍 Analyze Speech & Fix Grammar',
+          voiceAskBadge: 'Mode 3: Voice & Text Q&A with AI German Tutor',
+          voiceAskDesc: 'Ask any question about German grammar, word differences, or everyday phrases in Dari, Persian, English, or German.',
+          micIdleAsk: 'Tap to ask your question',
+          voiceAskLabel: 'Your question for the AI Tutor:',
+          voiceAskPlaceholder: 'e.g., What is the difference between doch and aber?',
+          sampleQuestionLabel: 'Sample question:',
+          voiceAskSubmitBtn: '💡 Get AI Tutor Answer',
+          footerDesc: 'Advanced A2–B1 German Learning App with AI Voice Tutor, Photo Solver & Akkusativ/Dativ Lab'
+        }
+      };
+
+      window.t = function (key) {
+        var lang = window.APP_STATE.lang || 'fa';
+        var pack = I18N[lang] || I18N.fa;
+        return pack[key] || I18N.fa[key] || key;
+      };
+
+      function getExplanationLangName() {
+        return window.APP_STATE.lang === 'en' ? 'clear, simple English' : 'natural, friendly Dari/Persian (preserving Dari terms when user writes Dari)';
+      }
+
+      window.applyUiTranslations = function () {
+        var isEn = window.APP_STATE.lang === 'en';
+        document.documentElement.setAttribute('lang', isEn ? 'en' : 'fa');
+        document.documentElement.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+
+        var btnFa = document.getElementById('langBtnFa');
+        var btnEn = document.getElementById('langBtnEn');
+        if (btnFa && btnEn) {
+          btnEn.className = isEn
+            ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-600 text-white shadow-sm transition cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition cursor-pointer';
+          btnFa.className = !isEn
+            ? 'px-2.5 py-1 rounded-lg text-xs font-extrabold bg-blue-600 text-white shadow-sm transition cursor-pointer'
+            : 'px-2.5 py-1 rounded-lg text-xs font-extrabold text-slate-600 dark:text-slate-300 transition cursor-pointer';
+        }
+
+        var textNodes = document.querySelectorAll('[data-i18n]');
+        for (var i = 0; i < textNodes.length; i++) {
+          var key = textNodes[i].getAttribute('data-i18n');
+          if (key) textNodes[i].textContent = window.t(key);
+        }
+
+        var phNodes = document.querySelectorAll('[data-i18n-placeholder]');
+        for (var j = 0; j < phNodes.length; j++) {
+          var pKey = phNodes[j].getAttribute('data-i18n-placeholder');
+          if (pKey) phNodes[j].setAttribute('placeholder', window.t(pKey));
+        }
+
+        window.updateAiStatusBadge();
+      };
+
+      window.setAppLanguage = function (lang) {
+        window.APP_STATE.lang = (lang === 'en') ? 'en' : 'fa';
+        try { localStorage.setItem(LANG_STORAGE, window.APP_STATE.lang); } catch (e) {}
+        window.applyUiTranslations();
+        showToast(window.APP_STATE.lang === 'en' ? 'Language switched to English' : 'زبان برنامه به دری/فارسی تغییر کرد', '🌐');
+      };
+
+      // 2. NOTEBOOK PERSISTENCE
+      function updateBadges() {
+        var badges = document.querySelectorAll('.saved-badge');
+        for (var i = 0; i < badges.length; i++) {
+          badges[i].textContent = String(window.APP_STATE.notebook.length);
+        }
+      }
+
+      function persistNotebook() {
+        try { localStorage.setItem(NOTEBOOK_STORAGE, JSON.stringify(window.APP_STATE.notebook)); } catch (e) {}
+      }
+
+      window.renderNotebook = function () {
+        var grid = document.getElementById('notebookItemsGrid');
+        if (!grid) return;
+        var items = window.APP_STATE.notebook;
+        if (!items.length) {
+          grid.innerHTML =
+            '<div class="col-span-full p-8 text-center rounded-2xl bg-slate-50 dark:bg-slate-950 border border-dashed border-slate-300 dark:border-slate-700 text-slate-500 text-sm">' +
+            (window.APP_STATE.lang === 'en' ? 'No saved words or sentences yet.' : 'هنوز هیچ کلمه یا جمله‌ای ذخیره نکرده‌اید. از بخش‌های دیگر دکمه «⭐ ذخیره» را بزنید.') +
+            '</div>';
+          return;
+        }
+        var html = '';
+        for (var i = 0; i < items.length; i++) {
+          var item = items[i];
+          html +=
+            '<div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 flex flex-col justify-between">' +
+              '<div class="space-y-1.5">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<p class="de-text font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">' + escapeHtml(item.title) + '</p>' +
+                  '<div class="flex items-center gap-1 shrink-0">' +
+                    '<button type="button" onclick="speakGerman(\'' + escapeJs(item.title) + '\')" class="p-1.5 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs">🔊</button>' +
+                    '<button type="button" onclick="deleteNotebookItem(\'' + escapeJs(item.id) + '\')" class="p-1.5 rounded-lg bg-rose-100 dark:bg-rose-900/50 text-rose-700 dark:text-rose-300 text-xs">✕</button>' +
+                  '</div>' +
+                '</div>' +
+                (item.subtitle ? '<p class="text-xs font-semibold text-slate-600 dark:text-slate-300">' + escapeHtml(item.subtitle) + '</p>' : '') +
+                (item.note ? '<p class="text-[11px] text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 p-2 rounded-lg border border-slate-200/70 dark:border-slate-800">' + escapeHtml(item.note) + '</p>' : '') +
+              '</div>' +
+            '</div>';
+        }
+        grid.innerHTML = html;
+      };
+
+      window.saveToNotebook = function (itemObj) {
+        window.APP_STATE.notebook.unshift({
+          id: 'item_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          type: itemObj.type || 'note',
+          title: itemObj.title || '',
+          subtitle: itemObj.subtitle || '',
+          note: itemObj.note || ''
+        });
+        persistNotebook();
+        updateBadges();
+        window.renderNotebook();
+        showToast(window.APP_STATE.lang === 'en' ? 'Saved to notebook!' : 'در دفترچه ذخیره شد!', '⭐');
+      };
+
+      window.deleteNotebookItem = function (id) {
+        window.APP_STATE.notebook = window.APP_STATE.notebook.filter(function (it) { return it.id !== id; });
+        persistNotebook();
+        updateBadges();
+        window.renderNotebook();
+      };
+
+      window.clearNotebook = function () {
+        window.APP_STATE.notebook = [];
+        persistNotebook();
+        updateBadges();
+        window.renderNotebook();
+      };
+
+      // 3. REAL GEMINI API CLIENT (NEVER FAKES ANSWERS WHEN KEY IS MISSING)
+      function renderMissingKeyWarning(containerEl) {
+        if (!containerEl) return;
+        var isEn = window.APP_STATE.lang === 'en';
+        containerEl.classList.remove('hidden');
+        containerEl.innerHTML =
+          '<div class="p-4 sm:p-5 rounded-2xl bg-amber-50 dark:bg-amber-950/60 border-2 border-amber-400 dark:border-amber-700 text-amber-950 dark:text-amber-100 space-y-3">' +
+            '<div class="flex items-start gap-2.5">' +
+              '<span class="text-2xl">🔑</span>' +
+              '<div class="space-y-1">' +
+                '<h4 class="font-extrabold text-sm sm:text-base">' +
+                  (isEn ? 'Google Gemini API Key Needed for Standalone Use' : 'برای کار کردن هوش مصنوعی در کامپیوتر و GitHub، کلید رایگان AI را وارد کنید') +
+                '</h4>' +
+                '<p class="text-xs leading-relaxed">' +
+                  (isEn
+                    ? 'You are running this app outside Gemini Canvas. Paste your free Google Gemini API key once so AI can analyze sentences, solve workbook photos, and translate.'
+                    : 'شما این فایل را خارج از محیط پیش‌نمایش Gemini باز کرده‌اید. برای جلوگیری از پاسخ‌های ناقص، فقط یک بار کلید رایگان Google Gemini API خود را وارد کنید تا هوش مصنوعی واقعی فعال شود.') +
+                '</p>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" onclick="openApiKeyModal()" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 font-extrabold text-xs sm:text-sm shadow transition">' +
+              (isEn ? '⚙️ Enter Free AI Key Now' : '⚙️ وارد کردن کلید رایگان AI') +
+            '</button>' +
+          '</div>';
+      }
+
+      async function queryGeminiStructured(userPrompt, systemInstruction, responseSchema, mediaPart, targetWarningBox) {
+        if (!window.hasWorkingAiConnection()) {
+          if (targetWarningBox) renderMissingKeyWarning(targetWarningBox);
+          window.openApiKeyModal();
+          throw new Error('NO_API_KEY');
+        }
+
+        var apiKey = window.getEffectiveApiKey();
+        var modelsToTry = window.getSavedUserApiKey()
+          ? ['gemini-2.5-flash']
+          : ['gemini-2.5-flash-preview-09-2025', 'gemini-2.5-flash'];
+
+        var parts = [];
+        if (userPrompt) parts.push({ text: userPrompt });
+        if (mediaPart) parts.push(mediaPart);
+
+        var payload = {
+          contents: [{ parts: parts }],
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          generationConfig: {
+            temperature: 0.3,
+            thinkingConfig: { thinkingBudget: 0 },
+            responseMimeType: 'application/json',
+            responseSchema: responseSchema
+          }
+        };
+
+        var lastError = null;
+        for (var m = 0; m < modelsToTry.length; m++) {
+          var apiUrl = 'https://generativelanguage.googleapis.com/v1beta/models/' + modelsToTry[m] + ':generateContent?key=' + encodeURIComponent(apiKey);
+          try {
+            var res = await fetch(apiUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (!res.ok) {
+              var errBody = '';
+              try { errBody = await res.text(); } catch (e) {}
+              throw new Error('HTTP ' + res.status + (errBody ? ': ' + errBody.slice(0, 140) : ''));
+            }
+            var data = await res.json();
+            var text = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+            if (!text) throw new Error('پاسخ خالی از هوش مصنوعی دریافت شد.');
+            var cleanJson = text.replace(/^```json\s*/i, '').replace(/```\s*$/i, '').trim();
+            return JSON.parse(cleanJson);
+          } catch (err) {
+            lastError = err;
+          }
+        }
+        throw lastError || new Error('خطا در اتصال به هوش مصنوعی');
+      }
+
+      // 4. TAB 1: HOMEWORK PHOTO SOLVER & 1-PAGE GERMAN-ONLY PDF
+      var currentHomeworkBase64 = '';
+      var currentHomeworkMime = 'image/jpeg';
+      var lastSolvedHomeworkData = null;
+
+      function compressImageFile(file) {
+        return new Promise(function (resolve, reject) {
+          var reader = new FileReader();
+          reader.onload = function (ev) {
+            var img = new Image();
+            img.onload = function () {
+              var maxSide = 1400;
+              var w = img.width;
+              var h = img.height;
+              if (w > maxSide || h > maxSide) {
+                if (w > h) { h = Math.round((h * maxSide) / w); w = maxSide; }
+                else { w = Math.round((w * maxSide) / h); h = maxSide; }
+              }
+              var canvas = document.createElement('canvas');
+              canvas.width = w;
+              canvas.height = h;
+              canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+              var dataUrl = canvas.toDataURL('image/jpeg', 0.85);
+              resolve({ dataUrl: dataUrl, base64: dataUrl.split(',')[1] || '', mimeType: 'image/jpeg', width: w, height: h });
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      window.handleHomeworkImage = async function (event) {
+        var file = event && event.target && event.target.files && event.target.files[0];
+        if (!file) return;
+        try {
+          var compressed = await compressImageFile(file);
+          currentHomeworkBase64 = compressed.base64;
+          currentHomeworkMime = compressed.mimeType;
+          document.getElementById('homeworkPreviewImg').src = compressed.dataUrl;
+          document.getElementById('homeworkImgMeta').textContent = compressed.width + '×' + compressed.height + ' px';
+          document.getElementById('homeworkPreviewWrapper').classList.remove('hidden');
+          await window.solveHomework();
+        } catch (err) {
+          showToast('خطا در خواندن عکس.', '⚠️');
+        }
+      };
+
+      window.clearHomeworkImage = function () {
+        currentHomeworkBase64 = '';
+        lastSolvedHomeworkData = null;
+        document.getElementById('homeworkCameraInput').value = '';
+        document.getElementById('homeworkGalleryInput').value = '';
+        document.getElementById('homeworkPreviewWrapper').classList.add('hidden');
+        document.getElementById('homeworkResultBox').classList.add('hidden');
+      };
+
+      function renderHomeworkSolution(res) {
+        lastSolvedHomeworkData = res;
+        var box = document.getElementById('homeworkResultBox');
+        box.classList.remove('hidden');
+        var isEn = window.APP_STATE.lang === 'en';
+        var itemsHtml = '';
+        var items = res.items || [];
+
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          itemsHtml +=
+            '<div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-1.5">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="px-2 py-0.5 rounded-md bg-indigo-600 text-white de-text text-xs font-extrabold">' + escapeHtml(it.number) + '</span>' +
+                  '<span class="px-2.5 py-0.5 rounded-md bg-emerald-100 dark:bg-emerald-900/60 text-emerald-800 dark:text-emerald-200 de-text text-xs font-extrabold">✓ ' + escapeHtml(it.shortAnswer) + '</span>' +
+                '</div>' +
+                '<div class="flex items-center gap-1">' +
+                  '<button type="button" onclick="speakGerman(\'' + escapeJs(it.fullGermanSentence) + '\')" class="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-900/50 text-blue-700 dark:text-blue-300 text-xs font-bold">🔊</button>' +
+                  '<button type="button" onclick="saveToNotebook({type:\'homework\',title:\'' + escapeJs(it.fullGermanSentence) + '\',subtitle:\'' + escapeJs(it.number + ': ' + it.shortAnswer) + '\',note:\'' + escapeJs(it.explanation) + '\'})" class="px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">⭐</button>' +
+                '</div>' +
+              '</div>' +
+              '<p class="de-text text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">' + escapeHtml(it.fullGermanSentence) + '</p>' +
+              '<p class="text-xs text-slate-600 dark:text-slate-400">' + escapeHtml(it.explanation) + '</p>' +
+            '</div>';
+        }
+
+        box.innerHTML =
+          '<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border-2 border-emerald-500/35 space-y-4">' +
+            '<div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">' +
+              '<div>' +
+                '<span class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 block">' + (isEn ? '✅ Exercises Solved' : '✅ تمرین‌ها با موفقیت حل شدند') + '</span>' +
+                '<h3 class="de-text text-sm sm:text-base font-extrabold text-slate-900 dark:text-white mt-0.5">' + escapeHtml(res.exerciseTitle || 'Hausaufgaben') + '</h3>' +
+              '</div>' +
+              '<button type="button" onclick="exportHomeworkOnePagePdf()" id="exportPdfBtn" class="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-amber-400 text-white dark:text-slate-950 font-extrabold text-xs sm:text-sm shadow-md hover:opacity-90 transition flex items-center gap-1.5">' +
+                '<span>📄</span>' +
+                '<span>' + (isEn ? 'Download 1-Page German PDF' : 'دانلود PDF تک‌صفحه‌ای (فقط آلمانی)') + '</span>' +
+              '</button>' +
+            '</div>' +
+            '<div class="space-y-2.5">' + itemsHtml + '</div>' +
+          '</div>';
+      }
+
+      window.solveHomework = async function () {
+        if (!currentHomeworkBase64) {
+          showToast(window.APP_STATE.lang === 'en' ? 'Please select or capture a photo first.' : 'ابتدا عکس صفحه تمرین را انتخاب کنید.', '📸');
+          return;
+        }
+        var note = (document.getElementById('homeworkOptionalNote').value || '').trim();
+        var loadingBox = document.getElementById('homeworkLoadingBox');
+        var resultBox = document.getElementById('homeworkResultBox');
+        var solveBtn = document.getElementById('solveHomeworkBtn');
+
+        loadingBox.classList.remove('hidden');
+        resultBox.classList.add('hidden');
+        solveBtn.disabled = true;
+
+        var sysPrompt =
+          'You are an expert German A2/B1 teacher solving workbook exercises from an uploaded image. ' +
+          'Read EVERY exercise and blank accurately. For each item provide: ' +
+          '1) number (e.g. "3a - 1" or "1."), ' +
+          '2) shortAnswer (concise German fill-in word/phrase only), ' +
+          '3) fullGermanSentence (complete clean German sentence/phrase, strictly German only), ' +
+          '4) explanation (very brief 1-line grammar note in ' + getExplanationLangName() + '). ' +
+          'Also provide exerciseTitle in German.';
+
+        var userPrompt = note ? 'Solve all exercises following this note: ' + note : 'Solve all German exercises in this image accurately.';
+        var schema = {
+          type: 'OBJECT',
+          properties: {
+            exerciseTitle: { type: 'STRING' },
+            items: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  number: { type: 'STRING' },
+                  shortAnswer: { type: 'STRING' },
+                  fullGermanSentence: { type: 'STRING' },
+                  explanation: { type: 'STRING' }
+                },
+                required: ['number', 'shortAnswer', 'fullGermanSentence', 'explanation']
+              }
+            }
+          },
+          required: ['exerciseTitle', 'items']
+        };
+
+        try {
+          var res = await queryGeminiStructured(userPrompt, sysPrompt, schema, {
+            inlineData: { mimeType: currentHomeworkMime, data: currentHomeworkBase64 }
+          }, resultBox);
+          renderHomeworkSolution(res);
+        } catch (err) {
+          if (err && err.message !== 'NO_API_KEY') {
+            resultBox.classList.remove('hidden');
+            resultBox.innerHTML = '<div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 text-rose-800 dark:text-rose-200 text-xs font-bold">❌ ' + escapeHtml(err.message) + '</div>';
+          }
+        } finally {
+          loadingBox.classList.add('hidden');
+          solveBtn.disabled = false;
+        }
+      };
+
+      window.exportHomeworkOnePagePdf = async function () {
+        if (!lastSolvedHomeworkData || !lastSolvedHomeworkData.items || !lastSolvedHomeworkData.items.length) return;
+        var btn = document.getElementById('exportPdfBtn');
+        if (btn) btn.disabled = true;
+
+        var sheet = document.getElementById('printableHomeworkSheet');
+        var items = lastSolvedHomeworkData.items;
+        var cols = items.length > 14 ? 3 : (items.length > 6 ? 2 : 1);
+        var todayDe = new Date().toLocaleDateString('de-DE');
+
+        var cardsHtml = '';
+        for (var i = 0; i < items.length; i++) {
+          var it = items[i];
+          var displayLine = (it.fullGermanSentence && it.fullGermanSentence.length <= 85) ? it.fullGermanSentence : (it.shortAnswer || it.fullGermanSentence);
+          cardsHtml +=
+            '<div style="border:1px solid #cbd5e1;border-radius:6px;padding:5px 7px;background:#ffffff;break-inside:avoid;">' +
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:4px;margin-bottom:2px;">' +
+                '<span style="font-weight:800;font-size:10px;color:#1e3a8a;background:#dbeafe;padding:1px 5px;border-radius:4px;">' + escapeHtml(it.number) + '</span>' +
+                '<span style="font-weight:800;font-size:10px;color:#065f46;background:#d1fae5;padding:1px 5px;border-radius:4px;">' + escapeHtml(it.shortAnswer) + '</span>' +
+              '</div>' +
+              '<div style="font-weight:700;font-size:11px;color:#0f172a;line-height:1.25;">' + escapeHtml(displayLine) + '</div>' +
+            '</div>';
+        }
+
+        sheet.innerHTML =
+          '<div id="pdfRenderInner" dir="ltr" style="width:760px;background:#ffffff;color:#0f172a;font-family:Inter,Arial,sans-serif;padding:18px;box-sizing:border-box;">' +
+            '<div style="display:flex;height:4px;width:100%;margin-bottom:10px;">' +
+              '<div style="width:33.33%;background:#0f172a;"></div>' +
+              '<div style="width:33.33%;background:#dc2626;"></div>' +
+              '<div style="width:33.34%;background:#facc15;"></div>' +
+            '</div>' +
+            '<div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1.5px solid #e2e8f0;padding-bottom:8px;margin-bottom:10px;">' +
+              '<div>' +
+                '<div style="font-size:16px;font-weight:800;color:#0f172a;">Deutsch Diktat — Hausaufgaben</div>' +
+                '<div style="font-size:11px;font-weight:700;color:#1d4ed8;margin-top:2px;">Thema: ' + escapeHtml(lastSolvedHomeworkData.exerciseTitle || 'Übungen') + '</div>' +
+              '</div>' +
+              '<div style="text-align:right;">' +
+                '<div style="font-size:10px;font-weight:700;background:#fef3c7;color:#92400e;padding:2px 7px;border-radius:999px;">created by Fahim rahimi</div>' +
+                '<div style="font-size:10px;color:#64748b;margin-top:3px;">Datum: ' + escapeHtml(todayDe) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div style="display:grid;grid-template-columns:repeat(' + cols + ',minmax(0,1fr));gap:6px;">' + cardsHtml + '</div>' +
+          '</div>';
+
+        sheet.classList.remove('hidden');
+
+        try {
+          if (window.html2canvas && window.jspdf && window.jspdf.jsPDF) {
+            var target = document.getElementById('pdfRenderInner');
+            var canvas = await window.html2canvas(target, { scale: 2, backgroundColor: '#ffffff', useCORS: true });
+            var imgData = canvas.toDataURL('image/png');
+            var pdf = new window.jspdf.jsPDF({ orientation: 'p', unit: 'mm', format: 'a4' });
+            var ratio = Math.min(194 / canvas.width, 281 / canvas.height);
+            var drawW = canvas.width * ratio;
+            var drawH = canvas.height * ratio;
+            pdf.addImage(imgData, 'PNG', (210 - drawW) / 2, 8, drawW, drawH);
+            var safeName = (lastSolvedHomeworkData.exerciseTitle || 'Hausaufgaben').replace(/[^a-zA-Z0-9_-]+/g, '_').slice(0, 32);
+            pdf.save('Deutsch_Diktat_' + safeName + '.pdf');
+            showToast(window.APP_STATE.lang === 'en' ? '1-Page German PDF downloaded!' : 'فایل PDF تک‌صفحه‌ای آلمانی دانلود شد!', '📄');
+          } else {
+            window.print();
+          }
+        } catch (err) {
+          window.print();
+        } finally {
+          sheet.classList.add('hidden');
+          if (btn) btn.disabled = false;
+        }
+      };
+
+      // 5. TAB 2: AI SENTENCE CORRECTOR
+      window.fillSampleError = function (txt) {
+        document.getElementById('sentenceInputBox').value = txt;
+        window.correctSentence();
+      };
+
+      function renderSentenceCorrection(originalText, res, box) {
+        box.classList.remove('hidden');
+        var isEn = window.APP_STATE.lang === 'en';
+        var mistakesHtml = '';
+        var mistakes = res.mistakes || [];
+
+        if (mistakes.length > 0) {
+          for (var i = 0; i < mistakes.length; i++) {
+            var m = mistakes[i];
+            mistakesHtml +=
+              '<div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/70 space-y-1.5">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-md bg-rose-100 dark:bg-rose-900/60 text-rose-800 dark:text-rose-200">' + escapeHtml(m.ruleName) + '</span>' +
+                  '<div class="de-text text-sm font-bold flex items-center gap-2">' +
+                    '<span class="line-through text-rose-600">' + escapeHtml(m.wrong) + '</span>' +
+                    '<span>→</span>' +
+                    '<span class="text-emerald-600 dark:text-emerald-400">' + escapeHtml(m.right) + '</span>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">' + escapeHtml(m.explanation) + '</p>' +
+              '</div>';
+          }
+        } else {
+          mistakesHtml =
+            '<div class="p-3.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-800 dark:text-emerald-200 text-sm font-bold">' +
+              (isEn ? '🎉 Perfect! No grammar mistakes found.' : '🎉 عالی! جمله شما بدون هیچ اشتباه گرامری است.') +
+            '</div>';
+        }
+
+        box.innerHTML =
+          '<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border-2 border-blue-500/30 space-y-4">' +
+            '<div class="p-4 rounded-2xl bg-emerald-50/90 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 space-y-2">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<span class="text-xs font-extrabold text-emerald-800 dark:text-emerald-300">' + (isEn ? '✅ Corrected German Sentence:' : '✅ جمله صحیح آلمانی:') + '</span>' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<button type="button" onclick="speakGerman(\'' + escapeJs(res.correctedSentence) + '\', 0.95)" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">🔊 ' + (isEn ? 'Listen' : 'تلفظ') + '</button>' +
+                  '<button type="button" onclick="speakGerman(\'' + escapeJs(res.correctedSentence) + '\', 0.65)" class="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold">🐢</button>' +
+                  '<button type="button" onclick="saveToNotebook({type:\'correction\',title:\'' + escapeJs(res.correctedSentence) + '\',subtitle:\'' + escapeJs(res.translation) + '\',note:\'' + escapeJs(originalText) + '\'})" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">⭐ ' + (isEn ? 'Save' : 'ذخیره') + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<p class="de-text text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">' + escapeHtml(res.correctedSentence) + '</p>' +
+              '<p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">' + escapeHtml(res.translation) + '</p>' +
+            '</div>' +
+            '<div class="p-3.5 rounded-xl bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-900 flex items-center justify-between gap-2">' +
+              '<div>' +
+                '<span class="text-[11px] font-bold text-blue-700 dark:text-blue-300 block">' + (isEn ? '🗣️ Natural Native Alternative:' : '🗣️ شکل طبیعی‌تر در مکالمه آلمان:') + '</span>' +
+                '<p class="de-text font-bold text-sm sm:text-base mt-0.5">' + escapeHtml(res.naturalAlternative) + '</p>' +
+              '</div>' +
+              '<button type="button" onclick="speakGerman(\'' + escapeJs(res.naturalAlternative) + '\')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">🔊</button>' +
+            '</div>' +
+            '<div class="space-y-2">' + mistakesHtml + '</div>' +
+            '<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-200">' +
+              '<strong>💡 ' + (isEn ? 'Grammar Tip:' : 'نکته گرامری:') + '</strong> ' + escapeHtml(res.tip) +
+            '</div>' +
+          '</div>';
+      }
+
+      window.correctSentence = async function () {
+        var text = (document.getElementById('sentenceInputBox').value || '').trim();
+        if (!text) {
+          showToast(window.APP_STATE.lang === 'en' ? 'Please enter a German sentence first.' : 'ابتدا جمله آلمانی را بنویسید.', '✍️');
+          return;
+        }
+        var btn = document.getElementById('analyzeSentenceBtn');
+        var box = document.getElementById('sentenceAnalysisResult');
+        btn.disabled = true;
+        btn.textContent = window.APP_STATE.lang === 'en' ? '⏳ Analyzing...' : '⏳ در حال بررسی...';
+
+        var sysPrompt =
+          'You are a strict, expert German A2/B1 grammar teacher. Carefully find EVERY error in the user German sentence (tense mismatch like heute + gestern, Akkusativ/Dativ case, articles, verb conjugation, verb position, haben/sein, spelling). ' +
+          'Never overlook errors! Provide correctedSentence, naturalAlternative, translation, mistakes array, and tip in ' + getExplanationLangName() + '.';
+
+        var schema = {
+          type: 'OBJECT',
+          properties: {
+            correctedSentence: { type: 'STRING' },
+            naturalAlternative: { type: 'STRING' },
+            translation: { type: 'STRING' },
+            mistakes: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  wrong: { type: 'STRING' },
+                  right: { type: 'STRING' },
+                  ruleName: { type: 'STRING' },
+                  explanation: { type: 'STRING' }
+                },
+                required: ['wrong', 'right', 'ruleName', 'explanation']
+              }
+            },
+            tip: { type: 'STRING' }
+          },
+          required: ['correctedSentence', 'naturalAlternative', 'translation', 'mistakes', 'tip']
+        };
+
+        try {
+          var res = await queryGeminiStructured('Analyze and fix all errors in this German sentence: "' + text + '"', sysPrompt, schema, null, box);
+          renderSentenceCorrection(text, res, box);
+        } catch (err) {
+          if (err && err.message !== 'NO_API_KEY') {
+            box.classList.remove('hidden');
+            box.innerHTML = '<div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 text-rose-800 dark:text-rose-200 text-xs font-bold">❌ ' + escapeHtml(err.message) + '</div>';
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = window.t('corrSubmitBtn');
+        }
+      };
+
+      // 6. TAB 3: VOICE TRANSLATOR (DARI/PERSIAN PRESERVED), GERMAN COACH & ASK TUTOR
+      var activeRecognition = null;
+      var activeMediaRecorder = null;
+      var activeMediaStream = null;
+      var activeRecLang = null;
+
+      window.switchVoiceSubMode = function (mode) {
+        stopActiveRecording();
+        var keys = ['fa2de', 'de2fix', 'ask'];
+        var colors = { fa2de: 'text-blue-700 dark:text-blue-300', de2fix: 'text-emerald-700 dark:text-emerald-300', ask: 'text-purple-700 dark:text-purple-300' };
+        for (var i = 0; i < keys.length; i++) {
+          var k = keys[i];
+          document.getElementById('voice-panel-' + k).classList.toggle('hidden', k !== mode);
+          document.getElementById('voice-mode-' + k).className = (k === mode)
+            ? 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-white dark:bg-slate-700 ' + colors[k] + ' shadow-sm transition flex items-center justify-center gap-1.5'
+            : 'px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300 transition flex items-center justify-center gap-1.5';
+        }
+      };
+
+      function stopActiveRecording() {
+        if (activeRecognition) { try { activeRecognition.stop(); } catch (e) {} activeRecognition = null; }
+        if (activeMediaRecorder && activeMediaRecorder.state !== 'inactive') { try { activeMediaRecorder.stop(); } catch (e) {} }
+        activeMediaRecorder = null;
+        if (activeMediaStream) { try { activeMediaStream.getTracks().forEach(function (tr) { tr.stop(); }); } catch (e) {} activeMediaStream = null; }
+
+        var configs = [
+          { id: 'micBtnFa', grad: ['from-blue-600', 'to-indigo-600'], icon: '🎙️' },
+          { id: 'micBtnDe', grad: ['from-emerald-600', 'to-teal-600'], icon: '🎤' },
+          { id: 'micBtnAsk', grad: ['from-purple-600', 'to-indigo-600'], icon: '❓' }
+        ];
+        for (var i = 0; i < configs.length; i++) {
+          var b = document.getElementById(configs[i].id);
+          if (b) {
+            b.classList.remove('mic-recording', 'from-rose-600', 'to-red-600');
+            b.classList.add(configs[i].grad[0], configs[i].grad[1]);
+            b.textContent = configs[i].icon;
+          }
+        }
+        activeRecLang = null;
+      }
+
+      function getMicElements(langMode) {
+        if (langMode === 'de') {
+          return { btn: document.getElementById('micBtnDe'), statusEl: document.getElementById('micStatusDe'), textarea: document.getElementById('voiceDeTranscript'), hintBanner: document.getElementById('iosKeyboardHintDe'), idleText: window.t('micIdleDe') };
+        }
+        if (langMode === 'ask') {
+          return { btn: document.getElementById('micBtnAsk'), statusEl: document.getElementById('micStatusAsk'), textarea: document.getElementById('voiceAskTranscript'), hintBanner: document.getElementById('iosKeyboardHintAsk'), idleText: window.t('micIdleAsk') };
+        }
+        return { btn: document.getElementById('micBtnFa'), statusEl: document.getElementById('micStatusFa'), textarea: document.getElementById('voiceFaTranscript'), hintBanner: document.getElementById('iosKeyboardHintFa'), idleText: window.t('micIdleFa') };
+      }
+
+      function activateKeyboardMicFallback(langMode) {
+        var els = getMicElements(langMode);
+        stopActiveRecording();
+        if (els.hintBanner) els.hintBanner.classList.remove('hidden');
+        if (els.statusEl) els.statusEl.textContent = 'کادر متن آماده است — از میکروفون کیبورد گوشی (🎙️) استفاده کنید';
+        if (els.textarea) els.textarea.focus();
+      }
+
+      window.toggleMicRecording = function (langMode) {
+        if ((activeRecognition || activeMediaRecorder) && activeRecLang === langMode) {
+          stopActiveRecording();
+          return;
+        }
+        stopActiveRecording();
+
+        var SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+          activateKeyboardMicFallback(langMode);
+          return;
+        }
+
+        var els = getMicElements(langMode);
+        var recognition = new SpeechRecognition();
+        recognition.lang = langMode === 'de' ? 'de-DE' : (langMode === 'ask' && window.APP_STATE.lang === 'en' ? 'en-US' : 'fa-IR');
+        recognition.interimResults = true;
+        recognition.continuous = false;
+
+        activeRecognition = recognition;
+        activeRecLang = langMode;
+        els.btn.classList.remove('from-blue-600', 'to-indigo-600', 'from-emerald-600', 'to-teal-600', 'from-purple-600');
+        els.btn.classList.add('mic-recording', 'from-rose-600', 'to-red-600');
+        els.btn.textContent = '⏹️';
+        els.statusEl.textContent = '🔴 در حال گوش دادن... صحبت کنید';
+
+        var finalTranscript = '';
+        recognition.onresult = function (event) {
+          var interim = '';
+          for (var i = event.resultIndex; i < event.results.length; i++) {
+            var piece = event.results[i][0].transcript;
+            if (event.results[i].isFinal) finalTranscript += piece + ' ';
+            else interim += piece;
+          }
+          els.textarea.value = (finalTranscript + interim).trim();
+        };
+
+        recognition.onerror = function () {
+          activateKeyboardMicFallback(langMode);
+        };
+
+        recognition.onend = function () {
+          var captured = els.textarea.value.trim();
+          stopActiveRecording();
+          els.statusEl.textContent = els.idleText;
+          if (captured) {
+            if (langMode === 'fa') window.translatePersianToGerman();
+            else if (langMode === 'de') window.analyzeGermanSpeech();
+            else window.askAiTutor();
+          }
+        };
+
+        try { recognition.start(); } catch (e) { activateKeyboardMicFallback(langMode); }
+      };
+
+      window.fillVoiceFaSample = function (txt) {
+        document.getElementById('voiceFaTranscript').value = txt;
+        window.translatePersianToGerman();
+      };
+      window.fillVoiceDeSample = function (txt) {
+        document.getElementById('voiceDeTranscript').value = txt;
+        window.analyzeGermanSpeech();
+      };
+      window.fillVoiceAskSample = function (txt) {
+        document.getElementById('voiceAskTranscript').value = txt;
+        window.askAiTutor();
+      };
+
+      window.translatePersianToGerman = async function () {
+        var inputTxt = (document.getElementById('voiceFaTranscript').value || '').trim();
+        if (!inputTxt) {
+          showToast(window.APP_STATE.lang === 'en' ? 'Speak or enter your phrase first.' : 'ابتدا جمله دری یا فارسی را وارد کنید.', '🎙️');
+          return;
+        }
+        var btn = document.getElementById('translateVoiceFaBtn');
+        var box = document.getElementById('voiceFaResultBox');
+        btn.disabled = true;
+        btn.textContent = '⚡ در حال ترجمه...';
+
+        var sysPrompt =
+          'You are an expert bilingual Afghan Dari, Iranian Persian, and German A2/B1 translator. ' +
+          'CRITICAL RULE: If the user writes or speaks in Afghan Dari (using words like داکتر، موتر، پیسه، رخصتی، کلکین، الماری، تشناب، سودا، نان چاشت، بسیار، گپ زدن، جان درد), PRESERVE their original Dari wording in preservedInputText—NEVER convert Dari into Iranian Persian! ' +
+          'Translate the natural everyday meaning (never word-for-word literal) into: ' +
+          '1) preservedInputText (keeping exact Dari/Persian style), ' +
+          '2) naturalAlltagGerman (natural everyday German du), ' +
+          '3) formalGerman (polite formal German Sie), ' +
+          '4) grammarNote in ' + getExplanationLangName() + ', and ' +
+          '5) keyWords with German articles.';
+
+        var schema = {
+          type: 'OBJECT',
+          properties: {
+            preservedInputText: { type: 'STRING' },
+            naturalAlltagGerman: { type: 'STRING' },
+            formalGerman: { type: 'STRING' },
+            grammarNote: { type: 'STRING' },
+            keyWords: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  de: { type: 'STRING' },
+                  meaning: { type: 'STRING' }
+                },
+                required: ['de', 'meaning']
+              }
+            }
+          },
+          required: ['preservedInputText', 'naturalAlltagGerman', 'formalGerman', 'grammarNote', 'keyWords']
+        };
+
+        try {
+          var res = await queryGeminiStructured('Translate this colloquial Dari/Persian phrase into natural & formal German: "' + inputTxt + '"', sysPrompt, schema, null, box);
+          box.classList.remove('hidden');
+          var isEn = window.APP_STATE.lang === 'en';
+          var vocabHtml = '';
+          var words = res.keyWords || [];
+          for (var i = 0; i < words.length; i++) {
+            vocabHtml +=
+              '<button type="button" onclick="speakGerman(\'' + escapeJs(words[i].de) + '\')" class="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-xs flex items-center gap-2 hover:border-blue-500 transition">' +
+                '<span class="de-text font-extrabold text-blue-700 dark:text-blue-300">' + escapeHtml(words[i].de) + '</span>' +
+                '<span class="text-slate-500">=</span>' +
+                '<span class="font-semibold">' + escapeHtml(words[i].meaning) + '</span>' +
+                '<span>🔊</span>' +
+              '</button>';
+          }
+
+          box.innerHTML =
+            '<div class="p-4 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border-2 border-blue-500/30 space-y-4">' +
+              '<div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-blue-300 dark:border-blue-800 space-y-2.5 shadow-sm">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-200">' +
+                    (isEn ? '🇩🇪 Natural Everyday German (Alltag / du):' : '🇩🇪 آلمانی طبیعی و محاوره‌ای (Alltag / du):') +
+                  '</span>' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<button type="button" onclick="speakGerman(\'' + escapeJs(res.naturalAlltagGerman) + '\', 0.95)" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">🔊</button>' +
+                    '<button type="button" onclick="speakGerman(\'' + escapeJs(res.naturalAlltagGerman) + '\', 0.65)" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-bold">🐢</button>' +
+                    '<button type="button" onclick="copyText(\'' + escapeJs(res.naturalAlltagGerman) + '\')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-xs font-bold">📋</button>' +
+                    '<button type="button" onclick="saveToNotebook({type:\'voice\',title:\'' + escapeJs(res.naturalAlltagGerman) + '\',subtitle:\'' + escapeJs(res.preservedInputText || inputTxt) + '\',note:\'' + escapeJs(res.formalGerman) + '\'})" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">⭐</button>' +
+                  '</div>' +
+                '</div>' +
+                '<p class="de-text text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white pt-1">' + escapeHtml(res.naturalAlltagGerman) + '</p>' +
+                '<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">' + (isEn ? 'Original: ' : 'جمله شما: ') + '«' + escapeHtml(res.preservedInputText || inputTxt) + '»</p>' +
+              '</div>' +
+              '<div class="p-3.5 rounded-xl bg-indigo-50/80 dark:bg-indigo-950/35 border border-indigo-200 dark:border-indigo-900 flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="space-y-0.5">' +
+                  '<span class="text-[11px] font-extrabold text-indigo-700 dark:text-indigo-300 block">' + (isEn ? '🎩 Polite Formal German (Sie):' : '🎩 آلمانی رسمی و محترمانه (Sie):') + '</span>' +
+                  '<p class="de-text font-extrabold text-sm sm:text-base text-slate-900 dark:text-white">' + escapeHtml(res.formalGerman) + '</p>' +
+                '</div>' +
+                '<button type="button" onclick="speakGerman(\'' + escapeJs(res.formalGerman) + '\')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-bold">🔊</button>' +
+              '</div>' +
+              '<div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs sm:text-sm text-amber-950 dark:text-amber-200">' +
+                '<strong>💡 ' + (isEn ? 'Note:' : 'نکته:') + '</strong> ' + escapeHtml(res.grammarNote) +
+              '</div>' +
+              (vocabHtml ? '<div class="flex flex-wrap gap-2">' + vocabHtml + '</div>' : '') +
+            '</div>';
+          speakGerman(res.naturalAlltagGerman, 0.95);
+        } catch (err) {
+          if (err && err.message !== 'NO_API_KEY') {
+            box.classList.remove('hidden');
+            box.innerHTML = '<div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 text-rose-800 dark:text-rose-200 text-xs font-bold">❌ ' + escapeHtml(err.message) + '</div>';
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = window.t('voiceFaSubmitBtn');
+        }
+      };
+
+      window.analyzeGermanSpeech = async function () {
+        var spokenDe = (document.getElementById('voiceDeTranscript').value || '').trim();
+        if (!spokenDe) {
+          showToast(window.APP_STATE.lang === 'en' ? 'Enter or speak a German sentence first.' : 'ابتدا جمله آلمانی را وارد کنید.', '🎤');
+          return;
+        }
+        var btn = document.getElementById('evaluateVoiceDeBtn');
+        var box = document.getElementById('voiceDeResultBox');
+        btn.disabled = true;
+        btn.textContent = '⚡ در حال بررسی...';
+
+        var sysPrompt =
+          'You are a strict, supportive German A2/B1 speaking coach. Detect ALL grammar, tense, Akkusativ/Dativ, article, and word-order errors in the spoken German sentence and explain clearly in ' + getExplanationLangName() + '.';
+
+        var schema = {
+          type: 'OBJECT',
+          properties: {
+            correctedSentence: { type: 'STRING' },
+            naturalAlternative: { type: 'STRING' },
+            translation: { type: 'STRING' },
+            mistakes: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  wrong: { type: 'STRING' },
+                  right: { type: 'STRING' },
+                  ruleName: { type: 'STRING' },
+                  explanation: { type: 'STRING' }
+                },
+                required: ['wrong', 'right', 'ruleName', 'explanation']
+              }
+            },
+            tip: { type: 'STRING' }
+          },
+          required: ['correctedSentence', 'naturalAlternative', 'translation', 'mistakes', 'tip']
+        };
+
+        try {
+          var res = await queryGeminiStructured('Evaluate and fix all grammar/tense mistakes in spoken German: "' + spokenDe + '"', sysPrompt, schema, null, box);
+          renderSentenceCorrection(spokenDe, res, box);
+          speakGerman(res.correctedSentence, 0.95);
+        } catch (err) {
+          if (err && err.message !== 'NO_API_KEY') {
+            box.classList.remove('hidden');
+            box.innerHTML = '<div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 text-rose-800 dark:text-rose-200 text-xs font-bold">❌ ' + escapeHtml(err.message) + '</div>';
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = window.t('voiceDeSubmitBtn');
+        }
+      };
+
+      window.askAiTutor = async function () {
+        var qText = (document.getElementById('voiceAskTranscript').value || '').trim();
+        if (!qText) {
+          showToast(window.APP_STATE.lang === 'en' ? 'Ask or type a question first.' : 'ابتدا سوال خود را بنویسید.', '❓');
+          return;
+        }
+        var btn = document.getElementById('askTutorSubmitBtn');
+        var box = document.getElementById('voiceAskResultBox');
+        btn.disabled = true;
+        btn.textContent = '⚡ در حال پاسخ...';
+
+        var sysPrompt =
+          'You are a friendly German A2/B1 AI Tutor. The student asks a question in Afghan Dari, Iranian Persian, English, or German. ' +
+          'Understand Dari and Persian completely! Answer clearly and directly in ' + getExplanationLangName() + ' (matching Dari tone if asked in Dari), and provide 2-3 practical German examples with translations.';
+
+        var schema = {
+          type: 'OBJECT',
+          properties: {
+            directAnswer: { type: 'STRING' },
+            germanExamples: {
+              type: 'ARRAY',
+              items: {
+                type: 'OBJECT',
+                properties: {
+                  de: { type: 'STRING' },
+                  translation: { type: 'STRING' }
+                },
+                required: ['de', 'translation']
+              }
+            },
+            quickRuleTip: { type: 'STRING' }
+          },
+          required: ['directAnswer', 'germanExamples', 'quickRuleTip']
+        };
+
+        try {
+          var res = await queryGeminiStructured('Student question: "' + qText + '"', sysPrompt, schema, null, box);
+          box.classList.remove('hidden');
+          var isEn = window.APP_STATE.lang === 'en';
+          var examplesHtml = '';
+          var examples = res.germanExamples || [];
+          for (var i = 0; i < examples.length; i++) {
+            var ex = examples[i];
+            examplesHtml +=
+              '<div class="p-3.5 rounded-xl bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-900/70 flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="space-y-0.5">' +
+                  '<p class="de-text text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">' + escapeHtml(ex.de) + '</p>' +
+                  '<p class="text-xs text-slate-600 dark:text-slate-300">' + escapeHtml(ex.translation) + '</p>' +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 shrink-0">' +
+                  '<button type="button" onclick="speakGerman(\'' + escapeJs(ex.de) + '\', 0.95)" class="px-2.5 py-1.5 rounded-lg bg-purple-600 text-white text-xs font-bold">🔊</button>' +
+                  '<button type="button" onclick="saveToNotebook({type:\'tutor\',title:\'' + escapeJs(ex.de) + '\',subtitle:\'' + escapeJs(ex.translation) + '\',note:\'' + escapeJs(qText) + '\'})" class="px-2.5 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">⭐</button>' +
+                '</div>' +
+              '</div>';
+          }
+
+          box.innerHTML =
+            '<div class="p-4 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border-2 border-purple-500/35 space-y-4">' +
+              '<div class="p-4 rounded-2xl bg-purple-50/90 dark:bg-purple-950/40 border border-purple-200 dark:border-purple-800 space-y-2">' +
+                '<span class="text-xs font-extrabold text-purple-800 dark:text-purple-300 block">' + (isEn ? '💡 AI German Tutor Answer:' : '💡 پاسخ استاد هوش مصنوعی:') + '</span>' +
+                '<p class="text-xs sm:text-sm text-slate-800 dark:text-slate-100 leading-relaxed whitespace-pre-line font-medium">' + escapeHtml(res.directAnswer) + '</p>' +
+              '</div>' +
+              (examplesHtml ? '<div class="space-y-2">' + examplesHtml + '</div>' : '') +
+              (res.quickRuleTip ? '<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 text-xs text-amber-950 dark:text-amber-200"><strong>📌 ' + (isEn ? 'Rule:' : 'نکته:') + '</strong> ' + escapeHtml(res.quickRuleTip) + '</div>' : '') +
+            '</div>';
+          if (examples.length > 0 && examples[0].de) speakGerman(examples[0].de, 0.95);
+        } catch (err) {
+          if (err && err.message !== 'NO_API_KEY') {
+            box.classList.remove('hidden');
+            box.innerHTML = '<div class="p-4 rounded-2xl bg-rose-50 dark:bg-rose-950/60 border border-rose-300 text-rose-800 dark:text-rose-200 text-xs font-bold">❌ ' + escapeHtml(err.message) + '</div>';
+          }
+        } finally {
+          btn.disabled = false;
+          btn.textContent = window.t('voiceAskSubmitBtn');
+        }
+      };
+
+      // 7. TAB 4: AKKUSATIV & DATIV LAB
+      var BUILTIN_CASE_DRILLS = [
+        { tag: 'Dativ (helfen)', prompt: 'Ich helfe ___ Freund bei den Hausaufgaben.', fullSentence: 'Ich helfe meinem Freund bei den Hausaufgaben.', hintFa: 'من به دوستم در انجام کار خانگی کمک می‌کنم.', options: ['mein', 'meinen', 'meinem', 'meiner'], answer: 'meinem', explainFa: 'فعل helfen همیشه Dativ ساز است و Freund مذکر در Dativ به meinem تبدیل می‌شود.' },
+        { tag: 'Akkusativ (Wohin?)', prompt: 'Ich lege das Buch auf ___ Tisch.', fullSentence: 'Ich lege das Buch auf den Tisch.', hintFa: 'من کتاب را روی میز می‌گذارم. (حرکت: Wohin?)', options: ['der', 'den', 'dem', 'des'], answer: 'den', explainFa: 'فعل legen نشان‌دهنده حرکت به سمت جایی (Wohin?) است، پس auf حالت Akkusativ می‌گیرد.' },
+        { tag: 'Dativ (Wo?)', prompt: 'Das Buch liegt auf ___ Tisch.', fullSentence: 'Das Buch liegt auf dem Tisch.', hintFa: 'کتاب روی میز قرار دارد. (سکون: Wo?)', options: ['den', 'der', 'dem', 'das'], answer: 'dem', explainFa: 'فعل liegen بیانگر سکون (Wo?) است؛ بنابراین auf حالت Dativ می‌گیرد.' },
+        { tag: 'Dativ (mit)', prompt: 'Wir fahren morgen mit ___ Bus in die Stadt.', fullSentence: 'Wir fahren morgen mit dem Bus in die Stadt.', hintFa: 'ما فردا با اتوبوس به شهر می‌رویم.', options: ['der', 'den', 'dem', 'ein'], answer: 'dem', explainFa: 'حرف اضافه mit همیشه Dativ ساز است.' }
+      ];
+      var currentCaseIdx = 0;
+      var currentCaseQ = BUILTIN_CASE_DRILLS[0];
+      var caseCorrectCount = 0;
+      var caseTotalCount = 0;
+      var caseAnswered = false;
+
+      window.switchCaseSubTab = function (sub) {
+        var subs = ['drill', 'tables', 'verbs'];
+        for (var i = 0; i < subs.length; i++) {
+          document.getElementById('case-view-' + subs[i]).classList.toggle('hidden', subs[i] !== sub);
+          document.getElementById('case-tab-' + subs[i]).className = (subs[i] === sub)
+            ? 'px-3 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-700 shadow-sm'
+            : 'px-3 py-1.5 rounded-lg text-xs font-bold text-slate-600 dark:text-slate-300';
+        }
+      };
+
+      function renderCaseQuestion(qObj) {
+        currentCaseQ = qObj;
+        caseAnswered = false;
+        document.getElementById('caseTagBadge').textContent = qObj.tag;
+        document.getElementById('caseQuestionPrompt').textContent = qObj.prompt;
+        document.getElementById('caseQuestionFaHint').textContent = qObj.hintFa;
+        document.getElementById('caseFeedbackBox').classList.add('hidden');
+        var grid = document.getElementById('caseOptionsGrid');
+        var html = '';
+        for (var i = 0; i < qObj.options.length; i++) {
+          html += '<button type="button" onclick="answerCaseQuestion(\'' + escapeJs(qObj.options[i]) + '\', this)" class="case-opt-btn de-text py-3 px-4 rounded-xl bg-white dark:bg-slate-900 hover:bg-blue-100 dark:hover:bg-blue-900/50 border-2 border-slate-200 dark:border-slate-700 font-extrabold text-sm sm:text-base transition">' + escapeHtml(qObj.options[i]) + '</button>';
+        }
+        grid.innerHTML = html;
+      }
+
+      window.loadCaseDrillQuestion = function (isInit) {
+        if (!isInit) currentCaseIdx = (currentCaseIdx + 1) % BUILTIN_CASE_DRILLS.length;
+        renderCaseQuestion(BUILTIN_CASE_DRILLS[currentCaseIdx]);
+      };
+
+      window.answerCaseQuestion = function (selectedOpt, btnEl) {
+        if (caseAnswered) return;
+        caseAnswered = true;
+        caseTotalCount++;
+        var isCorrect = selectedOpt === currentCaseQ.answer;
+        if (isCorrect) caseCorrectCount++;
+        document.getElementById('caseScoreDisplay').textContent = caseCorrectCount + ' / ' + caseTotalCount;
+
+        var btns = document.querySelectorAll('.case-opt-btn');
+        for (var i = 0; i < btns.length; i++) {
+          btns[i].disabled = true;
+          if (btns[i].textContent.trim() === currentCaseQ.answer) {
+            btns[i].classList.add('border-emerald-500', 'bg-emerald-50', 'dark:bg-emerald-950/60', 'text-emerald-700');
+          }
+        }
+        if (!isCorrect && btnEl) btnEl.classList.add('border-rose-500', 'bg-rose-50', 'dark:bg-rose-950/60', 'text-rose-700');
+
+        var fb = document.getElementById('caseFeedbackBox');
+        fb.classList.remove('hidden');
+        fb.className = isCorrect
+          ? 'p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-emerald-100/80 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 border border-emerald-300'
+          : 'p-3.5 rounded-xl text-xs sm:text-sm font-medium bg-rose-100/80 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200 border border-rose-300';
+        fb.innerHTML = (isCorrect ? '✅ آفرین! درست است.' : '❌ پاسخ صحیح: <strong class="de-text">' + escapeHtml(currentCaseQ.answer) + '</strong>') + '<br/>' + escapeHtml(currentCaseQ.explainFa);
+        speakGerman(currentCaseQ.fullSentence);
+      };
+
+      window.speakCurrentCaseSentence = function () {
+        if (currentCaseQ) speakGerman(currentCaseQ.fullSentence);
+      };
+
+      window.generateAccDatQuiz = async function () {
+        var btn = document.getElementById('genCaseAiBtn');
+        var fb = document.getElementById('caseFeedbackBox');
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال ساخت...';
+        var sysPrompt = 'Create one German A2/B1 fill-in-the-blank multiple-choice question testing Akkusativ or Dativ with 4 options and explanation in ' + getExplanationLangName() + '.';
+        var schema = {
+          type: 'OBJECT',
+          properties: {
+            tag: { type: 'STRING' },
+            prompt: { type: 'STRING' },
+            fullSentence: { type: 'STRING' },
+            hintFa: { type: 'STRING' },
+            options: { type: 'ARRAY', items: { type: 'STRING' } },
+            answer: { type: 'STRING' },
+            explainFa: { type: 'STRING' }
+          },
+          required: ['tag', 'prompt', 'fullSentence', 'hintFa', 'options', 'answer', 'explainFa']
+        };
+        try {
+          var res = await queryGeminiStructured('Generate a fresh A2/B1 Akkusativ/Dativ multiple-choice question.', sysPrompt, schema, null, fb);
+          renderCaseQuestion(res);
+        } catch (e) {
+          if (e && e.message !== 'NO_API_KEY') window.loadCaseDrillQuestion(false);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✨ سوال جدید با AI';
+        }
+      };
+
+      // 8. TAB 5: DICTIONARY & VERB CONJUGATOR
+      window.switchDictMode = function (mode) {
+        document.getElementById('dict-panel-noun').classList.toggle('hidden', mode !== 'noun');
+        document.getElementById('dict-panel-verb').classList.toggle('hidden', mode !== 'verb');
+        document.getElementById('dict-mode-noun').className = mode === 'noun' ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-700 shadow-sm' : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300';
+        document.getElementById('dict-mode-verb').className = mode === 'verb' ? 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-white dark:bg-slate-700 shadow-sm' : 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-300';
+      };
+
+      window.quickLookup = function (word) {
+        document.getElementById('dictQueryInput').value = word;
+        window.lookupWordOrVerb(null, 'noun');
+      };
+
+      window.quickVerb = function (verb) {
+        document.getElementById('verbQueryInput').value = verb;
+        window.lookupWordOrVerb(null, 'verb');
+      };
+
+      window.lookupWordOrVerb = async function (e, mode) {
+        if (e) e.preventDefault();
+        if (mode === 'verb') {
+          var verb = (document.getElementById('verbQueryInput').value || '').trim();
+          if (!verb) { showToast('لطفاً مصدر فعل را وارد کنید.', '⚡'); return; }
+          var vBtn = document.getElementById('verbSearchSubmitBtn');
+          var vBox = document.getElementById('verbResultContainer');
+          vBtn.disabled = true;
+          vBtn.textContent = '⏳ در حال صرف...';
+          var vSys = 'Conjugate the German verb for A2/B1 learners in Präsens, Perfekt, Präteritum, and Imperativ with meaning in ' + getExplanationLangName() + '.';
+          var vSchema = {
+            type: 'OBJECT',
+            properties: {
+              infinitive: { type: 'STRING' },
+              persianMeaning: { type: 'STRING' },
+              perfektForm: { type: 'STRING' },
+              caseInfoFa: { type: 'STRING' },
+              praesens: { type: 'ARRAY', items: { type: 'OBJECT', properties: { pronoun: { type: 'STRING' }, form: { type: 'STRING' } }, required: ['pronoun', 'form'] } },
+              praeteritumIchEr: { type: 'STRING' },
+              imperativForms: { type: 'STRING' },
+              exampleDe: { type: 'STRING' },
+              exampleFa: { type: 'STRING' }
+            },
+            required: ['infinitive', 'persianMeaning', 'perfektForm', 'caseInfoFa', 'praesens', 'praeteritumIchEr', 'imperativForms', 'exampleDe', 'exampleFa']
+          };
+          try {
+            var vRes = await queryGeminiStructured('Conjugate German verb: "' + verb + '"', vSys, vSchema, null, vBox);
+            vBox.classList.remove('hidden');
+            var rowsHtml = '';
+            for (var i = 0; i < (vRes.praesens || []).length; i++) {
+              rowsHtml += '<div class="p-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex justify-between items-center de-text text-xs sm:text-sm"><span class="text-slate-500">' + escapeHtml(vRes.praesens[i].pronoun) + '</span><span class="font-extrabold">' + escapeHtml(vRes.praesens[i].form) + '</span></div>';
+            }
+            vBox.innerHTML =
+              '<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-4">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<div><h3 class="de-text text-xl font-extrabold text-blue-700 dark:text-blue-300">' + escapeHtml(vRes.infinitive) + '</h3><p class="text-xs sm:text-sm font-bold">معنی: ' + escapeHtml(vRes.persianMeaning) + ' • ' + escapeHtml(vRes.caseInfoFa) + '</p></div>' +
+                  '<button type="button" onclick="speakGerman(\'' + escapeJs(vRes.perfektForm) + '\')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">🔊 Perfekt</button>' +
+                '</div>' +
+                '<div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs sm:text-sm">' +
+                  '<div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200"><span class="font-bold text-emerald-700 block">Perfekt:</span><span class="de-text font-extrabold">' + escapeHtml(vRes.perfektForm) + '</span></div>' +
+                  '<div class="p-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200"><span class="font-bold text-indigo-700 block">Präteritum:</span><span class="de-text font-extrabold">' + escapeHtml(vRes.praeteritumIchEr) + '</span></div>' +
+                  '<div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200"><span class="font-bold text-amber-700 block">Imperativ:</span><span class="de-text font-extrabold">' + escapeHtml(vRes.imperativForms) + '</span></div>' +
+                '</div>' +
+                '<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">' + rowsHtml + '</div>' +
+                '<div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 flex items-center justify-between gap-2"><div><p class="de-text text-sm font-bold">' + escapeHtml(vRes.exampleDe) + '</p><p class="text-xs text-slate-500 mt-0.5">' + escapeHtml(vRes.exampleFa) + '</p></div><button type="button" onclick="speakGerman(\'' + escapeJs(vRes.exampleDe) + '\')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs font-bold">🔊</button></div>' +
+              '</div>';
+          } catch (err) {
+          } finally {
+            vBtn.disabled = false;
+            vBtn.textContent = '⚡ صرف در ۴ زمان';
+          }
+          return;
+        }
+
+        var query = (document.getElementById('dictQueryInput').value || '').trim();
+        if (!query) { showToast('لطفاً کلمه‌ای وارد کنید.', '📚'); return; }
+        var btn = document.getElementById('dictSearchSubmitBtn');
+        var card = document.getElementById('dictResultCard');
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال جستجو...';
+
+        var sysPrompt = 'You are a German-Dari/Persian/English dictionary for A2/B1 learners. Provide German word with article (der/die/das), plural, meaning in ' + getExplanationLangName() + ', example sentence, and tip.';
+        var schema = {
+          type: 'OBJECT',
+          properties: {
+            germanWordWithArticle: { type: 'STRING' },
+            pluralForm: { type: 'STRING' },
+            persianMeaning: { type: 'STRING' },
+            exampleDe: { type: 'STRING' },
+            exampleFa: { type: 'STRING' },
+            usageTipFa: { type: 'STRING' }
+          },
+          required: ['germanWordWithArticle', 'pluralForm', 'persianMeaning', 'exampleDe', 'exampleFa', 'usageTipFa']
+        };
+
+        try {
+          var res = await queryGeminiStructured('Lookup word: "' + query + '"', sysPrompt, schema, null, card);
+          card.classList.remove('hidden');
+          card.innerHTML =
+            '<div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div><h3 class="de-text text-xl sm:text-2xl font-extrabold text-blue-700 dark:text-blue-300">' + escapeHtml(res.germanWordWithArticle) + '</h3><p class="text-xs text-slate-500 de-text mt-0.5">Plural: ' + escapeHtml(res.pluralForm) + '</p></div>' +
+                '<div class="flex items-center gap-1.5">' +
+                  '<button type="button" onclick="speakGerman(\'' + escapeJs(res.germanWordWithArticle) + '\')" class="px-3 py-1.5 rounded-lg bg-blue-600 text-white text-xs font-bold">🔊</button>' +
+                  '<button type="button" onclick="saveToNotebook({type:\'vocab\',title:\'' + escapeJs(res.germanWordWithArticle) + '\',subtitle:\'' + escapeJs(res.persianMeaning + ' (' + res.pluralForm + ')') + '\',note:\'' + escapeJs(res.exampleDe) + '\'})" class="px-3 py-1.5 rounded-lg bg-amber-400 text-slate-950 text-xs font-extrabold">⭐</button>' +
+                '</div>' +
+              '</div>' +
+              '<p class="text-base font-bold">معنی: ' + escapeHtml(res.persianMeaning) + '</p>' +
+              '<div class="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 space-y-1"><div class="flex items-center justify-between"><p class="de-text text-sm font-bold">' + escapeHtml(res.exampleDe) + '</p><button type="button" onclick="speakGerman(\'' + escapeJs(res.exampleDe) + '\')" class="text-xs px-2 py-1 rounded bg-slate-100 dark:bg-slate-800">🔊</button></div><p class="text-xs text-slate-500">' + escapeHtml(res.exampleFa) + '</p></div>' +
+              '<p class="text-xs text-amber-800 dark:text-amber-300">💡 ' + escapeHtml(res.usageTipFa) + '</p>' +
+            '</div>';
+        } catch (err) {
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '🔍 جستجو با هوش مصنوعی';
+        }
+      };
+
+      // 9. TAB 6: DIKTAT PRACTICE
+      var BUILTIN_DIKTAT_LIST = [
+        { de: 'Gestern habe ich meinem Freund beim Umzug geholfen.', fa: 'دیروز به دوستم در اسباب‌کشی کمک کردم.' },
+        { de: 'Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.', fa: 'من آلمانی یاد می‌گیرم چون می‌خواهم در آلمان کار کنم.' },
+        { de: 'Können Sie mir bitte sagen, wo der Bahnhof ist?', fa: 'می‌توانید لطفاً به من بگویید ایستگاه قطار کجاست؟' }
+      ];
+      var diktatIdx = 0;
+      var currentDiktatObj = BUILTIN_DIKTAT_LIST[0];
+      var diktatCorrect = 0;
+      var diktatTotal = 0;
+      var diktatChecked = false;
+
+      window.playCurrentDiktat = function (rate) {
+        if (currentDiktatObj) speakGerman(currentDiktatObj.de, rate);
+      };
+
+      window.checkDiktatSubmission = function () {
+        var userVal = (document.getElementById('diktatAnswerInput').value || '').trim();
+        if (!userVal) { showToast('ابتدا جمله را بنویسید.', '✍️'); return; }
+        var isExact = userVal.replace(/\s+/g, ' ') === currentDiktatObj.de.replace(/\s+/g, ' ');
+        if (!diktatChecked) {
+          diktatChecked = true;
+          diktatTotal++;
+          if (isExact) diktatCorrect++;
+          document.getElementById('diktatScoreText').textContent = diktatCorrect + ' / ' + diktatTotal;
+        }
+        var fb = document.getElementById('diktatResultFeedback');
+        fb.classList.remove('hidden');
+        if (isExact) {
+          fb.className = 'p-4 rounded-2xl border bg-emerald-50 dark:bg-emerald-950/50 border-emerald-300 text-emerald-900 dark:text-emerald-200 space-y-1';
+          fb.innerHTML = '<p class="font-extrabold text-sm">🎉 عالی! املای شما ۱۰۰٪ دقیق است.</p><p class="de-text text-sm font-bold">' + escapeHtml(currentDiktatObj.de) + '</p>';
+        } else {
+          fb.className = 'p-4 rounded-2xl border bg-rose-50 dark:bg-rose-950/50 border-rose-300 text-rose-900 dark:text-rose-200 space-y-1.5';
+          fb.innerHTML = '<p class="font-extrabold text-sm">⚠️ تفاوت در املا یا حروف بزرگ/کوچک:</p><p class="text-xs">نوشته شما: <span class="de-text font-bold">' + escapeHtml(userVal) + '</span></p><p class="text-xs">جمله صحیح: <span class="de-text font-extrabold text-emerald-700">' + escapeHtml(currentDiktatObj.de) + '</span></p>';
+        }
+      };
+
+      window.nextDictation = async function (useAi) {
+        var fb = document.getElementById('diktatResultFeedback');
+        if (!useAi) {
+          diktatIdx = (diktatIdx + 1) % BUILTIN_DIKTAT_LIST.length;
+          currentDiktatObj = BUILTIN_DIKTAT_LIST[diktatIdx];
+          diktatChecked = false;
+          document.getElementById('diktatMeaningHint').textContent = 'راهنمای معنی: ' + currentDiktatObj.fa;
+          document.getElementById('diktatAnswerInput').value = '';
+          fb.classList.add('hidden');
+          speakGerman(currentDiktatObj.de, 0.9);
+          return;
+        }
+        var btn = document.getElementById('genDiktatAiBtn');
+        btn.disabled = true;
+        btn.textContent = '⏳ در حال ساخت...';
+        var sysPrompt = 'Generate one natural German A2/B1 dictation sentence and its translation in ' + getExplanationLangName() + '.';
+        var schema = { type: 'OBJECT', properties: { de: { type: 'STRING' }, fa: { type: 'STRING' } }, required: ['de', 'fa'] };
+        try {
+          var res = await queryGeminiStructured('Generate a new German A2/B1 dictation sentence.', sysPrompt, schema, null, fb);
+          currentDiktatObj = res;
+          diktatChecked = false;
+          document.getElementById('diktatMeaningHint').textContent = 'راهنمای معنی: ' + res.fa;
+          document.getElementById('diktatAnswerInput').value = '';
+          fb.classList.add('hidden');
+          speakGerman(res.de, 0.9);
+        } catch (e) {
+          if (e && e.message !== 'NO_API_KEY') window.nextDictation(false);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = '✨ جمله جدید با AI';
+        }
+      };
+
+      // INIT
+      try {
+        var sl = localStorage.getItem(LANG_STORAGE);
+        if (sl === 'en' || sl === 'fa') window.APP_STATE.lang = sl;
+      } catch (e) {}
+      try {
+        var nb = localStorage.getItem(NOTEBOOK_STORAGE);
+        if (nb) { var parsed = JSON.parse(nb); if (Array.isArray(parsed)) window.APP_STATE.notebook = parsed; }
+      } catch (e) {}
+
+      window.applyUiTranslations();
+      updateBadges();
+      window.renderNotebook();
+      window.loadCaseDrillQuestion(true);
+    })();
+  </script>
+</body>
+</html>
